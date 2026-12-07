@@ -245,6 +245,15 @@ export function applyFeedback(plan: PlannedMeal[], entry: FeedbackEntry): Learni
     })
   }
 
+  // V2: every insight says which piece of feedback it comes from ("Γιατί;")
+  const basis = {
+    mealId: entry.plannedMealId,
+    recipeId: entry.recipeId,
+    ratings: entry.ratings.map(({ memberId, rating }) => ({ memberId, rating })),
+    leftovers: entry.leftovers,
+  }
+  for (const ins of insights) ins.basis ??= basis
+
   return { plan: next, insights, message: join(messages), changedMealIds, tasteChanges }
 }
 

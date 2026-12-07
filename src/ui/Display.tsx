@@ -1,6 +1,6 @@
 import NumberFlow from '@number-flow/react'
 import type { Format } from '@number-flow/react'
-import { ShieldCheckIcon } from '@phosphor-icons/react'
+import { InfoIcon, ShieldCheckIcon } from '@phosphor-icons/react'
 import { clsx } from 'clsx'
 import { animate, motion, useMotionValue, useReducedMotion, useTransform } from 'motion/react'
 import { useEffect } from 'react'
@@ -284,10 +284,12 @@ export type SafeBadgeProps = {
   memberIds?: MemberId[]
   size?: 'sm' | 'md'
   className?: string
+  /** V2: makes the badge a button (e.g. opens the "Γιατί;" sheet with the allergen check). */
+  onPress?: () => void
 }
 
 /** "Ασφαλές για την Ελένη" — shown on every dish that is safe for members with allergies. */
-export function SafeBadge({ recipeId, memberIds, size = 'sm', className }: SafeBadgeProps) {
+export function SafeBadge({ recipeId, memberIds, size = 'sm', className, onPress }: SafeBadgeProps) {
   const lang = useLang()
   const t = useT()
   const members = memberIds
@@ -296,10 +298,31 @@ export function SafeBadge({ recipeId, memberIds, size = 'sm', className }: SafeB
   if (!members.length) return null
   if (recipeId && !isSafeFor(recipeId, members.map((m) => m.id))) return null
   const names = members.map((m) => (lang === 'el' ? withArticle(m) : m.name.en))
+  const label = t(S.safeFor, { names: joinNames(names, lang) })
+  if (!onPress) {
+    return (
+      <Badge tone="success" size={size} icon={<ShieldCheckIcon weight="fill" />} className={className}>
+        {label}
+      </Badge>
+    )
+  }
   return (
-    <Badge tone="success" size={size} icon={<ShieldCheckIcon weight="fill" />} className={className}>
-      {t(S.safeFor, { names: joinNames(names, lang) })}
-    </Badge>
+    <button
+      type="button"
+      onClick={(e) => {
+        e.stopPropagation()
+        onPress()
+      }}
+      aria-label={`${label}. ${t(S.why)}`}
+      className={clsx('pressable relative inline-flex max-w-full rounded-full before:absolute before:-inset-x-1 before:-inset-y-2.5', className)}
+    >
+      <Badge tone="success" size={size} icon={<ShieldCheckIcon weight="fill" />}>
+        <span className="inline-flex items-center gap-1">
+          {label}
+          <InfoIcon weight="bold" className="opacity-70" />
+        </span>
+      </Badge>
+    </button>
   )
 }
 

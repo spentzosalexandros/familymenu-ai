@@ -39,6 +39,7 @@ src/styles/             tokens.css (3 palettes × light/dark), base.css, index.c
 src/data/               CONTENT agent — the only source of demo numbers (selectors)
 src/features/<name>/    one folder per feature agent; keep strings in strings.ts
 scripts/shot.mjs        screenshot tool
+scripts/make-qr.mjs     writes public/qr-live.svg (QR of the live site, no dependency)
 ```
 
 ---
@@ -51,9 +52,11 @@ if you switch to `index.ts`, delete `index.tsx`). **Route params arrive as props
 | Folder | Export | Kind | Props |
 |---|---|---|---|
 | onboarding | `OnboardingFlow` | full-screen flow | `{ step?: OnboardingStep }` |
+| onboarding | `PaywallModal` | full-screen modal (`paywall`) | — |
 | today | `TodayScreen` | tab root | — |
 | recipe | `RecipeScreen` | pushed | `{ id: string; mealId?: string }` |
 | recipe | `CookMode` | full-screen modal | `{ id: string }` |
+| recipe | `WhySheet` | sheet (`why`) | `{ recipeId?, mealId? }` (a dish's checks) or `{ insightId }` (an insight's basis) |
 | week | `WeekScreen` | tab root | `{ day?: DayId }` |
 | week | `SwapSheet` | sheet | `{ mealId: string }` |
 | shop | `ShopScreen` | tab root | — |
@@ -139,7 +142,7 @@ notify({ title, body, target: { sheet: 'feedback', sheetParams: { mealId } } }) 
 ```
 
 Sheet defaults (`SHEET_DEFAULTS` in `src/store/store.ts`): swap `medium+large` (opens large) · compare `medium+large` (large) ·
-share `medium+large` (medium) · feedback `large` · profile `large`. Medium ≈ 55 %, large ≈ 92 % of the screen; the
+share `medium+large` (medium) · feedback `large` · profile `large` · why `medium+large` (medium). Medium ≈ 55 %, large ≈ 92 % of the screen; the
 presenting screen scales to 0.94 with rounded corners at large; nested sheets push the one below back. Esc closes.
 Tapping the active tab pops to root, then scrolls to top.
 
@@ -184,8 +187,8 @@ Read with hooks, write with `actions.*` (stable functions, usable anywhere). Dem
 | `selectStore(id \| null)`, `toggleChecked(id)`, `togglePantry(id)` → `undo()`, `resetShopping()` | |
 | `submitFeedback(entry)` → `LearningResult` | runs `applyFeedback`, updates plan/insights/tastes, highlights changed meals |
 | `setClock({ day?, time?: 'HH:MM' })`, `startNextWeek()` → adapted ids | |
-| `setOnboardingStep(step)`, `completeOnboarding()`, `restartOnboarding(step?)` | onboarding agent: call `completeOnboarding()` at the end (starts the trial, lands on Today) |
-| `startTrial()`, `setBudget(n)`, `togglePreferredStore(id)`, `setFeedbackReminder(on)` | |
+| `setOnboardingStep(step)`, `completeOnboarding(opts?)`, `restartOnboarding(step?)` | `completeOnboarding()` starts the trial (deep links, journeys, sign-in); `completeOnboarding({ trial: false })` is the V2 first run: free preview, paywall later (§12) |
+| `startTrial()`, `markPaywallPrompted()`, `setBudget(n)`, `togglePreferredStore(id)`, `setFeedbackReminder(on)` | `subscription.prompted`: the automatic paywall has been shown once |
 | `setLang`, `setTheme('light'\|'dark'\|'auto')`, `setPalette('olive'\|'tomato'\|'aegean')`, `resetDemo()` | |
 
 Never hardcode demo numbers: compute through the hooks above / `src/data` selectors.
@@ -215,7 +218,7 @@ Never hardcode demo numbers: compute through the hooks above / `src/data` select
 | `AnimatedNumber` | NumberFlow; `value`, `format` eur·eur0·percent(0–100)·number·kg |
 | `FoodImage` | `recipeId` or `src`, `aspect`, `rounded`, `priority`; skeleton → fade-in; gradient + emoji fallback if the file is missing |
 | `SwipeableRow` | `leading`/`trailing: SwipeAction[]` (`{key,label,icon,color,onPress}`; `[0]` is the full-swipe action), `fullSwipe` |
-| `SafeBadge` | `recipeId?` (renders only if safe), `memberIds?` → "Ασφαλές για την Ελένη" |
+| `SafeBadge` | `recipeId?` (renders only if safe), `memberIds?` → "Ασφαλές για την Ελένη"; `onPress?` makes it a button with an ⓘ (V2: opens the `why` sheet) |
 | `ContextMenu`, `Screen`, `ProfileButton` | re-exported from `src/app` |
 
 Horizontal carousels / chip rows: `className="ios-hscroll flex gap-2 px-4"` (native snap scroll, right touch-action).
@@ -290,6 +293,7 @@ Any state is a URL (see `src/app/deeplinks.ts`):
 ?tab=week                          ?tab=week&weekday=thu            (WeekScreen { day })
 ?screen=recipe&id=pastitsio&mealId=sun-lunch                         (tab inferred: child → family)
 ?sheet=swap&mealId=tue-lunch&detent=medium   ?modal=cook&id=chicken-giouvetsi   ?modal=recap&day=sun
+?modal=paywall                     ?sheet=why&recipeId=chicken-giouvetsi&mealId=tue-lunch   ?sheet=why&insightId=ins-nikos-lemon-chicken
 ?onboarding=budget | done          ?theme=dark  ?lang=en  ?palette=tomato   ?frame=0|1
 ?time=16:30&day=sun                ?notify=tue-lunch                 ?reset=1
 ```
@@ -320,6 +324,7 @@ node scripts/shot.mjs --port 5183 --shots shots/week/shots.json
       { "scroll": { "selector": ".ios-scroll", "y": 600 } },
       { "drag": { "from": [380, 400], "to": [120, 400], "steps": 12 } },
       { "press": "Escape" },
+      { "type": { "selector": "input[type=search]", "text": "φετα" } },
       { "eval": "__fm.nav.toast('Γεια')" }
   ] }
 ]
@@ -341,3 +346,22 @@ Then look at the PNGs with the Read tool, in light + dark and EL + EN.
 - Inputs: 16 px font minimum (iOS zoom). Hit targets ≥ 44 px (`before:` extension trick is used in the kit).
 - Data safety: never show a dish with an allergen to an allergic member; use `SafeBadge` / `isSafeFor`.
 - GitHub Pages serves the app under `/familymenu-ai/` (`.github/workflows/deploy.yml` builds with `--base`). Files from `public/` go through `asset('/images/…')` from the kit; never write a bare `'/…'` path in `src`. Data keeps the root paths (`/images/food/<id>.jpg`): `FoodImage` resolves them. Test with `node scripts/shot.mjs --base /familymenu-ai/ …`.
+
+---
+
+## 12. V2 (HW2): what changed and where
+
+The changes after the reviewer teams' feedback (see `REPORT.md`). Every number still comes from `src/data`.
+
+| Change | Where |
+|---|---|
+| Paywall after the plan. Onboarding ends in a free preview (`completeOnboarding({ trial: false })` on the Ready step). The paywall (`PaywallModal`, `?modal=paywall`) opens once, when the user leaves Week or Shop having already seen both (`usePaywallNudge` in `Shell.tsx`), then only from the `TrialCard` on Today and the subscription row in Profile. | `src/app/Shell.tsx`, `src/features/onboarding/Paywall.tsx`, `steps-moments.tsx`, `today/TodayScreen.tsx`, `profile/ProfileScreen.tsx` |
+| "Δες πρώτα ένα παράδειγμα" on the welcome screen skips the questions (goes to `generating`). | `onboarding/steps-moments.tsx` |
+| Swap cost explained. `swapPackChanges(plan, mealId, recipeId, store)` → the packs that come in / go (`PackChange[]`), shown as "Τι αλλάζει στη λίστα" under each option and in the toast. "Ίδιο κόστος" only for a 0 € change; small changes read "Σχεδόν ίδιο κόστος (+0,49 €)". "Όλες οι επιλογές" lists every `swapCandidates`. | `data/selectors.ts`, `week/SwapSheet.tsx` |
+| Visible actions: an "Αλλαγή" button on every Week row, a "Το έχω" button on every Shop row (the swipe and context menu still work). | `week/MealRow.tsx`, `shop/ShopScreen.tsx` |
+| Shop search (accent- and case-insensitive, Greek or English name), this week's offers (`OFFERS`, `offerOf(store, id)`) and price freshness (`PRICE_INFO`). Offers are display-only: totals stay the calibrated demo totals. | `data/prices.ts`, `shop/ShopScreen.tsx` |
+| "Γιατί;": `explainMeal(plan, recipeId, mealId, entries)` → allergens per ingredient, fasting, time limit, tastes, cost, shared ingredients, last ratings. Insights carry a `basis` (rated meal + ratings + leftovers, or a note), set in `learning.ts` and `insights.ts`. Both open `WhySheet`. | `data/selectors.ts`, `recipe/WhySheet.tsx`, Today, Family |
+| Nutrition: `kcal`, `protein`, `carbs`, `fat` per portion, computed in `define.ts` from `NUTRITION` (per 100 g/ml or per piece) in `ingredients.ts`. Frying oil counts 30 % (note contains "τηγάν"). Trays and bakes set `portions`. `check-data` checks 150–1200 kcal and kcal ≈ 4p + 4c + 9f. | `data/ingredients.ts`, `data/recipes/define.ts`, `recipe/RecipeScreen.tsx` |
+| 8 more recipes (52), only in the pool: the plan and the curated alternatives are unchanged, so the demo numbers stay the same. | `data/recipes/*.ts`, `scripts/check-data.ts` (CATALOG) |
+| Allergy chips wrap instead of scrolling sideways. | `onboarding/steps-family.tsx` |
+| QR code of the live site in the presenter panel (`public/qr-live.svg`, regenerate with `node scripts/make-qr.mjs [url]`). | `src/app/Presenter.tsx` |

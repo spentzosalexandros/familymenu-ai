@@ -8,9 +8,11 @@ import { prices, unitPrice } from './prices.ts'
 import { recipes } from './recipes/index.ts'
 import { storeIds } from './stores.ts'
 import type {
+  AllergenId,
   Alternative,
   DayId,
   FeedbackEntry,
+  FoodTag,
   GroceryItem,
   IngredientId,
   L10n,
@@ -21,7 +23,7 @@ import type {
   Recipe,
   StoreId,
 } from './types.ts'
-import { DAY_IDS, TODAY, dayIndex, isFastingDay, slotIndex } from './week.ts'
+import { DAY_IDS, TODAY, dayIndex, isFastingDay, slotIndex, week } from './week.ts'
 
 const round2 = (x: number): number => Math.round(x * 100) / 100
 
@@ -200,7 +202,7 @@ function autoReason(recipeId: string, current: PlannedMeal): L10n {
   const lovedBy = childIds.find((c) => r.foodTags.some((t) => prefOf(c, t) === 'love'))
   let body: L10n
   if (cur && r.minutes <= cur.minutes - 10) body = { el: `Πιο γρήγορο: έτοιμο σε ${r.minutes}’`, en: `Quicker: ready in ${r.minutes}’` }
-  else if (cur && mealCost(recipeId, 'lidl') < mealCost(current.recipeId, 'lidl') - 0.5) body = { el: 'Πιο οικονομικό, με απλά υλικά', en: 'Cheaper, with simple ingredients' }
+  else if (cur && mealCost(recipeId, 'lidl') < mealCost(current.recipeId, 'lidl') - 0.5) body = { el: 'Φθηνότερη μερίδα, με απλά υλικά', en: 'Cheaper per serving, with simple ingredients' } // V2: per serving, not per week (packs)
   else if (lovedBy === 'nikos') body = { el: 'Ταιριάζει σε ό,τι λατρεύει ο Νίκος', en: 'Matches what Nikos loves' }
   else if (lovedBy === 'eleni') body = { el: 'Ταιριάζει σε ό,τι λατρεύει η Ελένη', en: 'Matches what Eleni loves' }
   else if (r.tags.includes('hidden-veg')) body = { el: 'Με λαχανικά κρυμμένα μέσα', en: 'With the veg hidden inside' }
@@ -351,6 +353,91 @@ export function lastRatings(recipeId: string, entries: FeedbackEntry[] = []): Pr
     return { when, ratings: hit.ratings.map(({ memberId, rating }) => ({ memberId, rating })) }
   }
   return previousRatings[recipeId]
+}
+
+// ---------- V2: explanations (reviewer feedback: "why did the week cost change?", "why is it safe?") ----------
+export type PackChange = {
+  ingredientId: IngredientId
+  /** Packs on the list before / after the swap (0 = not on the list). */
+  before: number
+  after: number
+  /** € change for this item at the store. */
+  delta: number
+}
+
+/**
+ * What a swap changes on the shopping list, in whole packs, at a store (default: the cheapest store of the
+ * current plan, the same one swapCostDelta uses). Biggest € change first. The deltas add up to swapCostDelta.
+ */
+export function swapPackChanges(plan: PlannedMeal[], mealId: string, recipeId: string, store?: StoreId): PackChange[] {
+  const before = groceryList(plan)
+  const s = store ?? cheapestStore(before)
+  const after = groceryList(swapMeal(plan, mealId, recipeId))
+  const map = new Map<IngredientId, PackChange>()
+  for (const it of before) map.set(it.ingredientId, { ingredientId: it.ingredientId, before: it.packs, after: 0, delta: -it.price[s] })
+  for (const it of after) {
+    const cur = map.get(it.ingredientId) ?? { ingredientId: it.ingredientId, before: 0, after: 0, delta: 0 }
+    cur.after = it.packs
+    cur.delta += it.price[s]
+    map.set(it.ingredientId, cur)
+  }
+  return [...map.values()]
+    .filter((c) => c.before !== c.after)
+    .map((c) => ({ ...c, delta: round2(c.delta) }))
+    .sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta) || a.ingredientId.localeCompare(b.ingredientId))
+}
+
+export type MealExplanation = {
+  recipeId: string
+  ingredientCount: number
+  /** Allergens the recipe does contain (none of them belongs to an allergic member). */
+  recipeAllergens: AllergenId[]
+  /** Every member with an allergy, and whether the recipe is safe for them. */
+  allergic: { memberId: MemberId; allergens: AllergenId[]; safe: boolean }[]
+  /** Fasting day of the family, and whether the recipe is fasting-friendly. */
+  fasting: { required: boolean; ok: boolean }
+  /** Hands-on minutes against the family's weekday limit (null on weekends / holidays / snacks). */
+  time: { active: number; total: number; limit: number | null }
+  /** The children's matching tastes (initial profiles). */
+  tastes: { memberId: MemberId; love: FoodTag[]; refuses: FoodTag[] }[]
+  servingCost: number
+  store: StoreId
+  /** Ingredients this meal shares with other meals of the week (bought once, used 2+ times). */
+  shared: IngredientId[]
+  leftoverOf?: string
+  last?: PreviousRating
+}
+
+/** The criteria behind a suggestion, for the "Γιατί;" sheet. Pure data: the sheet words it. */
+export function explainMeal(plan: PlannedMeal[], recipeId: string, mealId?: string, entries: FeedbackEntry[] = []): MealExplanation | undefined {
+  const r = recipes[recipeId]
+  if (!r) return undefined
+  const meal = mealId ? mealById(plan, mealId) : undefined
+  const items = groceryList(plan)
+  const store = cheapestStore(items)
+  const day = meal?.day
+  const weekday = !!day && dayIndex(day) < 5 && !week.days.find((d) => d.id === day)?.holiday
+  const main = !!meal && (meal.slot === 'lunch' || meal.slot === 'dinner')
+  return {
+    recipeId,
+    ingredientCount: r.ingredients.length,
+    recipeAllergens: r.allergens,
+    allergic: family.members
+      .filter((m) => m.allergies.length > 0)
+      .map((m) => ({ memberId: m.id, allergens: m.allergies, safe: !r.allergens.some((a) => m.allergies.includes(a)) })),
+    fasting: { required: !!day && isFastingDay(day), ok: isFastingFriendly(recipeId) },
+    time: { active: r.activeMinutes ?? r.minutes, total: r.minutes, limit: weekday && main && !meal?.leftoverOf ? family.weekdayMinutes : null },
+    tastes: childIds.map((c) => ({
+      memberId: c,
+      love: r.foodTags.filter((t) => prefOf(c, t) === 'love'),
+      refuses: r.foodTags.filter((t) => prefOf(c, t) === 'refuses'),
+    })),
+    servingCost: servingCost(recipeId, store),
+    store,
+    shared: meal ? items.filter((it) => it.usedIn.includes(meal.id) && it.usedIn.length >= 2).map((it) => it.ingredientId) : [],
+    leftoverOf: meal?.leftoverOf,
+    last: lastRatings(recipeId, entries),
+  }
 }
 
 export { recipeName }

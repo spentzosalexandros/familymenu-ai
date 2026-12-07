@@ -1,21 +1,34 @@
-// Paywall → mock subscription confirmation sheet → success → app (Today).
+// Paywall (V2: a modal offered AFTER the user has seen the plan and the shopping list, not at the end of onboarding)
+// → mock subscription confirmation sheet → success → back to where the user was.
 import { BellIcon, CheckIcon, LockOpenIcon, ShoppingCartIcon, ShieldCheckIcon, SparkleIcon, StarIcon, XIcon, LeafIcon } from '@phosphor-icons/react'
 import { AnimatePresence, motion } from 'motion/react'
-import { useEffect, useRef, useState } from 'react'
-import { useDevice } from '../../app'
-import { S, formatEUR, localeOf, useLang, useT } from '../../i18n'
-import { actions, useDemoDay, useTrial } from '../../store'
-import { Button, IconButton, asset, spring } from '../../ui'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { toast, useDevice, useScreen } from '../../app'
+import { planSummary, storeById } from '../../data'
+import { S, formatEUR, localeOf, useLang, useT, useTp } from '../../i18n'
+import { actions, useBudget, useDemoDay, usePantry, usePlan, useTrial } from '../../store'
+import { BudgetBar, Button, IconButton, asset, spring } from '../../ui'
 import { StepPage } from './layout'
 import { T } from './strings'
 
-export function PaywallStep() {
+export function PaywallModal() {
   const t = useT()
+  const tp = useTp()
   const lang = useLang()
   const trial = useTrial()
+  const { close } = useScreen()
+  const { safeTop } = useDevice()
+  const plan = usePlan()
+  const pantry = usePantry()
+  const budget = useBudget()
+  const sum = useMemo(() => planSummary(plan, pantry), [plan, pantry])
   const [sheet, setSheet] = useState(false)
   const [success, setSuccess] = useState(false)
   const price = formatEUR(trial.price, lang)
+  const notNow = () => {
+    actions.markPaywallPrompted()
+    close()
+  }
 
   const benefits = [
     { icon: <SparkleIcon weight="fill" />, title: T.paywall.b1, sub: T.paywall.b1s },
@@ -32,8 +45,11 @@ export function PaywallStep() {
   return (
     <>
       <StepPage
+        header={false}
         cta={t(T.paywall.cta)}
         onCta={() => setSheet(true)}
+        secondary={t(T.paywall.notNow)}
+        onSecondary={notNow}
         note={
           <span className="block">
             <span className="block">{t(T.paywall.price, { price })}</span>
@@ -41,12 +57,29 @@ export function PaywallStep() {
           </span>
         }
       >
+        <div className="flex justify-end px-4" style={{ paddingTop: safeTop + 6 }}>
+          <IconButton label={t(S.close)} icon={<XIcon weight="bold" />} variant="gray" size={30} onClick={notNow} />
+        </div>
         <div className="flex flex-col items-center px-6 pb-5 text-center">
           <img src={asset('/icon.svg')} alt="" className="size-[72px] rounded-[18px] shadow-raised" />
           <span className="mt-3 rounded-full bg-accent-tint px-2.5 py-0.5 text-caption font-semibold text-accent-ink">{t(T.paywall.badge)}</span>
           <h1 className="mt-2 text-title-1 font-bold text-balance text-label">{t(T.paywall.title)}</h1>
           <p className="mt-1.5 text-body text-label-2">{t(T.paywall.sub)}</p>
         </div>
+
+        {/* V2: the value the user has already seen, before we ask (reviewer team 2) */}
+        <section className="mx-4 mb-4 rounded-[18px] bg-bg-grouped-2 p-4 shadow-card" aria-label={t(T.paywall.yourWeek)}>
+          <div className="flex items-baseline justify-between gap-2">
+            <span className="text-subhead font-semibold text-label-2">{t(T.paywall.yourWeek)}</span>
+            <span className="text-footnote text-label-3">{t(T.ready.atStore, { store: storeById(sum.store).name })}</span>
+          </div>
+          <BudgetBar value={sum.total} budget={budget} className="mt-3" />
+          <p className="mt-2.5 text-footnote text-label-2">
+            {tp(sum.meals, T.ready.meals, { n: sum.meals })} · {t(T.ready.allergens, { n: sum.allergenMeals })} ·{' '}
+            {tp(sum.reusedIngredients, T.ready.reused, { n: sum.reusedIngredients })}
+          </p>
+          <p className="mt-1 text-footnote font-semibold text-label">{t(T.paywall.priceVsWeek, { price, total: formatEUR(sum.total, lang) })}</p>
+        </section>
 
         <ul className="mx-4 space-y-3 rounded-[18px] bg-bg-grouped-2 p-4 shadow-card">
           {benefits.map((b, i) => (
@@ -62,13 +95,13 @@ export function PaywallStep() {
 
         {/* trial timeline */}
         <ol className="mx-4 mt-4 rounded-[18px] bg-bg-grouped-2 p-4 shadow-card">
-          {timeline.map((s, i) => (
+          {timeline.map((st, i) => (
             <li key={i} className="relative flex gap-3 pb-4 last:pb-0">
               {i < timeline.length - 1 && <span className="absolute top-8 bottom-0 left-[15px] w-0.5 rounded-full bg-primary/25" />}
-              <span className="relative flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-[15px] text-on-primary">{s.icon}</span>
+              <span className="relative flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-[15px] text-on-primary">{st.icon}</span>
               <span className="min-w-0 pt-0.5">
-                <span className="block text-headline leading-tight text-label">{t(s.title)}</span>
-                <span className="block text-footnote text-label-2">{s.sub}</span>
+                <span className="block text-headline leading-tight text-label">{t(st.title)}</span>
+                <span className="block text-footnote text-label-2">{st.sub}</span>
               </span>
             </li>
           ))}
@@ -86,11 +119,22 @@ export function PaywallStep() {
         open={sheet}
         onClose={() => setSheet(false)}
         onDone={() => {
+          actions.startTrial()
           setSheet(false)
           setSuccess(true)
         }}
       />
-      <AnimatePresence>{success && <Success key="ok" />}</AnimatePresence>
+      <AnimatePresence>
+        {success && (
+          <Success
+            key="ok"
+            onDone={() => {
+              close()
+              toast(T.success.toast, { icon: '✨' })
+            }}
+          />
+        )}
+      </AnimatePresence>
     </>
   )
 }
@@ -196,9 +240,9 @@ function SubscribeSheet({ open, onClose, onDone }: { open: boolean; onClose: () 
 }
 
 // ---------------------------------------------------------------------------
-// success → Today
+// success → back to the app
 // ---------------------------------------------------------------------------
-function Success() {
+function Success({ onDone }: { onDone: () => void }) {
   const t = useT()
   const { safeBottom } = useDevice()
   return (
@@ -238,7 +282,7 @@ function Success() {
         </motion.p>
       </div>
       <div className="w-full" style={{ paddingBottom: Math.max(safeBottom, 12) + 8 }}>
-        <Button size="lg" full onClick={() => actions.completeOnboarding()}>
+        <Button size="lg" full onClick={onDone}>
           {t(T.success.cta)}
         </Button>
       </div>

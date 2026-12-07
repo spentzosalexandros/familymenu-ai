@@ -13,6 +13,10 @@ export const PS = {
   },
   thenPrice: { el: 'Μετά {price}/μήνα · ακύρωση οποτεδήποτε', en: 'Then {price}/month · cancel anytime' },
   manage: { el: 'Διαχείριση συνδρομής', en: 'Manage subscription' },
+  // V2: free preview (no trial yet)
+  preview: { el: 'Δωρεάν προεπισκόπηση', en: 'Free preview' },
+  previewBody: { el: 'Βλέπετε το πλάνο αυτής της εβδομάδας χωρίς συνδρομή.', en: 'You’re seeing this week’s plan without a subscription.' },
+  startTrial: { el: 'Ξεκίνα 7 μέρες δωρεάν', en: 'Start 7 days free' },
   manageAlertTitle: { el: 'Διαχείριση συνδρομής', en: 'Manage subscription' },
   manageAlertBody: {
     el: 'Στην κανονική εφαρμογή εδώ ανοίγουν οι συνδρομές του λογαριασμού σου. Στο demo δεν γίνεται καμία χρέωση.',

@@ -4,6 +4,8 @@
 
 **▶ Δοκιμάστε το online / Try it online: https://spentzosalexandros.github.io/familymenu-ai/**: σε υπολογιστή ή κινητό, χωρίς εγκατάσταση / on a computer or a phone, nothing to install.
 
+**📝 Αναφορά HW2 (Mockup V2): [REPORT.md](REPORT.md)** (και σε [PDF](REPORT.pdf)): τι μας είπαν οι ομάδες-reviewers, τι αλλάξαμε και γιατί. Εκδόσεις: tag `v1` (αυτή που δοκίμασαν οι ομάδες) και `v2` (με τις αλλαγές).
+
 ## Τι είναι
 
 Ένα **διαδραστικό, clickable mockup εφαρμογής iOS** για το FamilyMenu AI: τον έξυπνο εβδομαδιαίο προγραμματιστή οικογενειακών γευμάτων για γονείς στην Ελλάδα (3,99 €/μήνα μετά από 7 μέρες δωρεάν δοκιμή).
@@ -14,6 +16,7 @@
 - 3 χρωματικές παλέτες (Ελιά, Ντομάτα, Αιγαίο), φωτεινό και σκοτεινό θέμα
 - Σε υπολογιστή: πλαίσιο iPhone και πάνελ παρουσίασης. Σε κινητό: η εφαρμογή σε πλήρη οθόνη
 - Σούπερ μάρκετ μόνο με το όνομά τους (χωρίς λογότυπα), με την ένδειξη «Ενδεικτικές τιμές»
+- 52 συνταγές, με θερμίδες και μακροθρεπτικά ανά μερίδα
 
 ## Πώς τρέχει
 
@@ -42,14 +45,14 @@ npm run dev:phone
 
 ## Πάνελ παρουσίασης
 
-Σε υπολογιστή, δεξιά από το iPhone υπάρχει το πάνελ παρουσίασης. Στο κινητό, **κρατήστε πατημένη την ώρα στη μπάρα κατάστασης** για να ανοίξουν τα ίδια χειριστήρια σε φύλλο.
+Σε υπολογιστή, δεξιά από το iPhone υπάρχει το πάνελ παρουσίασης. Πάνω πάνω έχει ένα **QR** για να ανοίξετε την εφαρμογή στο κινητό σας (φτιάχνεται με `node scripts/make-qr.mjs`). Στο κινητό, **κρατήστε πατημένη την ώρα στη μπάρα κατάστασης** για να ανοίξουν τα ίδια χειριστήρια σε φύλλο.
 
 **Οι 6 διαδρομές:**
 
-1. **Πρώτη γνωριμία:** καλωσόρισμα → 7 ερωτήσεις → τοποθεσία → «το AI φτιάχνει το πλάνο» → έτοιμο πλάνο → δωρεάν δοκιμή → επιβεβαίωση → Σήμερα.
+1. **Πρώτη γνωριμία:** καλωσόρισμα → 7 ερωτήσεις (ή «Δες πρώτα ένα παράδειγμα» για να τις παραλείψετε) → τοποθεσία → «το AI φτιάχνει το πλάνο» → έτοιμο πλάνο → Σήμερα, χωρίς συνδρομή. Η δωρεάν δοκιμή προτείνεται αφού δείτε την Εβδομάδα και τα Ψώνια, και μετά από μια κάρτα στο Σήμερα και από το Προφίλ.
 2. **Τι τρώμε σήμερα:** η σημερινή μέρα, η συνταγή του γιουβετσιού και το μαγείρεμα βήμα βήμα (σύρετε ανάμεσα στα βήματα, χρονόμετρα).
-3. **Αλλαγή γεύματος:** τρεις ασφαλείς εναλλακτικές με το κόστος τους, άμεση αλλαγή και «Αναίρεση». Στην Εβδομάδα: σύρσιμο σε μια γραμμή ή παρατεταμένο πάτημα για μενού.
-4. **Έξυπνα ψώνια:** λίστα ανά διάδρομο, σύγκριση 4 σούπερ μάρκετ, τσεκάρισμα, «Το έχω ήδη» (σύρσιμο αριστερά) και κοινοποίηση.
+3. **Αλλαγή γεύματος:** ασφαλείς εναλλακτικές με το κόστος τους και «Τι αλλάζει στη λίστα» (ποιες συσκευασίες μπαίνουν ή βγαίνουν), «Όλες οι επιλογές», άμεση αλλαγή και «Αναίρεση». Στην Εβδομάδα: το κουμπί «Αλλαγή» σε κάθε γραμμή, σύρσιμο ή παρατεταμένο πάτημα για μενού.
+4. **Έξυπνα ψώνια:** λίστα ανά διάδρομο με αναζήτηση, προσφορές της εβδομάδας και ημερομηνία ενημέρωσης τιμών, σύγκριση 4 σούπερ μάρκετ, τσεκάρισμα, κουμπί «Το έχω» (ή σύρσιμο αριστερά) και κοινοποίηση.
 5. **Το AI μαθαίνει:** η Ελένη δεν έφαγε το σπανακόρυζο → το πλάνο αλλάζει μόνο του (σπανακοπιτάκια την Κυριακή), η αλλαγή φωτίζεται στην Εβδομάδα και το προφίλ της Ελένης ενημερώνεται.
 6. **Κυριακάτικη ανασκόπηση:** χρόνος, χρήματα και σπατάλη που γλιτώσατε → «Φτιάξε την επόμενη εβδομάδα».
 
@@ -73,7 +76,9 @@ npm run dev:phone
 | Προφίλ & ρυθμίσεις | `?sheet=profile` |
 | Μαγείρεμα | `?modal=cook&id=chicken-giouvetsi` |
 | Ανασκόπηση Κυριακής | `?modal=recap&day=sun` |
-| Εισαγωγή (βήμα) | `?onboarding=welcome` · `members` · `kids-taste` · `family-taste` · `allergies` · `meals` · `budget` · `location` · `generating` · `ready` · `paywall` |
+| Συνδρομή (paywall) | `?modal=paywall` |
+| «Γιατί;» (κριτήρια πιάτου / τι έμαθε το AI) | `?sheet=why&recipeId=chicken-giouvetsi&mealId=tue-lunch` · `?sheet=why&insightId=ins-nikos-lemon-chicken` |
+| Εισαγωγή (βήμα) | `?onboarding=welcome` · `members` · `kids-taste` · `family-taste` · `allergies` · `meals` · `budget` · `location` · `generating` · `ready` |
 | Ώρα / μέρα / ειδοποίηση | `?time=16:30` · `?day=sun` · `?notify=tue-lunch` |
 | Εμφάνιση | `?lang=en` · `?theme=dark` · `?palette=tomato` (ή `olive`, `aegean`) · `?frame=0` (χωρίς πλαίσιο) |
 | Επαναφορά | `?reset=1` |
@@ -92,9 +97,10 @@ src/
   styles/       χρώματα (3 παλέτες × φωτεινό/σκοτεινό), τυπογραφία, υλικά
   features/     onboarding · today · recipe · week · shop · family · profile
 public/images/  φωτογραφίες φαγητών (food/<id>.jpg) και hero.jpg
-scripts/        shot.mjs (στιγμιότυπα με headless Edge), check-data.ts (έλεγχος δεδομένων)
+scripts/        shot.mjs (στιγμιότυπα με headless Edge), check-data.ts (έλεγχος δεδομένων), make-qr.mjs (το QR του πάνελ)
 docs/           ARCHITECTURE.md (οδηγός για developers)
-shots/final/    τελική συλλογή στιγμιότυπων
+shots/final/    τελική συλλογή στιγμιότυπων (V1) και shots/final/v2/ (V2)
+REPORT.md       η αναφορά του HW2 (και REPORT.pdf)
 ```
 
 Χρήσιμες εντολές: `npm run typecheck` · `npm run build` · `npm run lint` · `node scripts/check-data.ts` · `npm run shot -- --port 5190 --url "/?tab=week" --out shots/x.png`.
@@ -137,6 +143,9 @@ Everything runs on **realistic demo data**. There is no real AI, backend, live p
 - 3 colour palettes (Olive, Tomato, Aegean), light and dark themes
 - On a desktop: an iPhone frame plus a presenter panel. On a phone: the app runs full-screen
 - Supermarkets appear by name only (no logos), always labelled "Indicative prices"
+- 52 recipes, with calories and macros per serving
+
+The HW2 report (Mockup V2, in Greek) is in [REPORT.md](REPORT.md), also as a [PDF](REPORT.pdf). Tags: `v1` (what the reviewer teams tested) and `v2`.
 
 ## How to run
 
@@ -165,14 +174,14 @@ npm run dev:phone
 
 ## Presenter panel
 
-On a desktop, the presenter panel sits to the right of the iPhone. On a phone, **long-press the clock in the status bar** to open the same controls in a sheet.
+On a desktop, the presenter panel sits to the right of the iPhone. At the top it has a **QR code** that opens the app on your phone (made with `node scripts/make-qr.mjs`). On a phone, **long-press the clock in the status bar** to open the same controls in a sheet.
 
 **The 6 journeys:**
 
-1. **First run:** welcome → 7 questions → location → "the AI builds your plan" → plan ready → free trial → confirmation → Today.
+1. **First run:** welcome → 7 questions (or "See an example first" to skip them) → location → "the AI builds your plan" → plan ready → Today, with no subscription yet. The free trial is offered after you've seen Week and Shopping, then from a card on Today and from Profile.
 2. **What's for today:** today's meals, the giouvetsi recipe and step-by-step cooking (swipe between steps, timers).
-3. **Swap a meal:** three safe alternatives with their cost, instant swap and "Undo". In Week, swipe a row or long-press it for a menu.
-4. **Smart shopping:** a list by aisle, 4 supermarkets compared, check-off, "Already have it" (swipe left) and sharing.
+3. **Swap a meal:** safe alternatives with their cost and "What changes on the list" (which packs come in or go), "All options", instant swap and "Undo". In Week: the "Swap" button on every row, a swipe, or a long-press for a menu.
+4. **Smart shopping:** a list by aisle with search, this week's offers and when prices were updated, 4 supermarkets compared, check-off, a "Have it" button (or swipe left) and sharing.
 5. **The AI learns:** Eleni didn't eat the spinach rice → the plan adapts by itself (mini spinach pies on Sunday), the change is highlighted in Week and Eleni's profile updates.
 6. **Sunday recap:** time, money and waste saved → "Plan next week".
 
@@ -182,7 +191,7 @@ The demo state is saved in the browser. "Reset demo" (or `?reset=1`) puts everyt
 
 ## Deep links
 
-Every screen opens directly from URL parameters, e.g. `http://localhost:5173/?tab=week&weekday=thu`. See the table in the Greek section above: the parameters are the same (`tab`, `weekday`, `screen`, `sheet`, `modal`, `onboarding`, `time`, `day`, `notify`, `lang`, `theme`, `palette`, `frame`, `reset`). They can be combined: `?tab=shop&lang=en&theme=dark&palette=aegean`. `?sheet=kit` shows the whole UI kit.
+Every screen opens directly from URL parameters, e.g. `http://localhost:5173/?tab=week&weekday=thu`. See the table in the Greek section above: the parameters are the same (`tab`, `weekday`, `screen`, `sheet`, `modal`, `onboarding`, `time`, `day`, `notify`, `lang`, `theme`, `palette`, `frame`, `reset`). New in V2: `?modal=paywall` and `?sheet=why&recipeId=…&mealId=…` / `?sheet=why&insightId=…`. They can be combined: `?tab=shop&lang=en&theme=dark&palette=aegean`. `?sheet=kit` shows the whole UI kit.
 
 ## Project structure
 
@@ -196,9 +205,10 @@ src/
   styles/       colour tokens (3 palettes × light/dark), typography, materials
   features/     onboarding · today · recipe · week · shop · family · profile
 public/images/  food photos (food/<id>.jpg) and hero.jpg
-scripts/        shot.mjs (headless Edge screenshots), check-data.ts (data consistency checks)
+scripts/        shot.mjs (headless Edge screenshots), check-data.ts (data consistency checks), make-qr.mjs (the panel's QR code)
 docs/           ARCHITECTURE.md (developer guide)
-shots/final/    final screenshot gallery
+shots/final/    final screenshot gallery (V1) and shots/final/v2/ (V2)
+REPORT.md       the HW2 report (Greek; also REPORT.pdf)
 ```
 
 Useful commands: `npm run typecheck` · `npm run build` · `npm run lint` · `node scripts/check-data.ts` · `npm run shot -- --port 5190 --url "/?tab=week" --out shots/x.png`.

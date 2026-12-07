@@ -1,9 +1,10 @@
-import { ArrowsClockwiseIcon, BookOpenTextIcon, CaretRightIcon, ClockIcon, SparkleIcon } from '@phosphor-icons/react'
+import { ArrowsClockwiseIcon, BookOpenTextIcon, CaretRightIcon, ClockIcon, CrownSimpleIcon, InfoIcon, SparkleIcon } from '@phosphor-icons/react'
 import { motion } from 'motion/react'
 import { navigate, openModal, openSheet, push } from '../../app'
 import { dayIndex, getRecipe, servingCost, slots, storeById } from '../../data'
 import type { PlannedMeal } from '../../data/types'
 import { S, formatEUR, formatMinutes, parseClock, useLang, useT } from '../../i18n'
+import { T as OB } from '../onboarding/strings'
 import {
   useBudget,
   useClock,
@@ -17,6 +18,7 @@ import {
   usePlanCost,
   useSelectedStore,
   useToday,
+  useTrial,
 } from '../../store'
 import { AnimatedNumber, Badge, Button, Card, FoodImage, Ring, SafeBadge, Screen, SectionHeader, spring } from '../../ui'
 import { MealBadges } from './MealBadges'
@@ -56,6 +58,7 @@ export function TodayScreen() {
             </div>
           </section>
         )}
+        <TrialCard />
         <BudgetCard />
         <InsightCard />
       </div>
@@ -100,7 +103,7 @@ function HeroCard({ meal, upcoming }: { meal: PlannedMeal; upcoming: boolean }) 
             </div>
           </div>
           <div className="flex flex-wrap gap-1.5">
-            <SafeBadge recipeId={meal.recipeId} />
+            <SafeBadge recipeId={meal.recipeId} onPress={() => openSheet('why', { recipeId: meal.recipeId, mealId: meal.id })} />
             <MealBadges meal={meal} recipeId={meal.recipeId} adapted={adapted} max={2} />
           </div>
           {meal.reason && (
@@ -268,12 +271,49 @@ function InsightCard() {
             </div>
             <div className="min-w-0 flex-1">
               <p className="text-body text-label">{t(ins.text)}</p>
-              <p className="mt-1 text-footnote text-label-2">{t(ins.when)}</p>
+              <div className="mt-1 flex items-center justify-between gap-2">
+                <p className="text-footnote text-label-2">{t(ins.when)}</p>
+                <button
+                  type="button"
+                  onClick={() => openSheet('why', { insightId: ins.id })}
+                  className="relative inline-flex items-center gap-1 text-subhead font-semibold text-primary active:opacity-50 before:absolute before:-inset-2"
+                >
+                  <InfoIcon weight="bold" />
+                  {t(S.why)}
+                </button>
+              </div>
             </div>
           </Card>
         </motion.div>
       </div>
     </section>
+  )
+}
+
+// ---------------------------------------------------------------------------
+// V2: free preview → a quiet card offering the trial (paywall moved after the plan, team 2)
+// ---------------------------------------------------------------------------
+function TrialCard() {
+  const t = useT()
+  const lang = useLang()
+  const trial = useTrial()
+  if (trial.active) return null
+  return (
+    <div className="px-4">
+      <Card onPress={() => openModal('paywall')} className="flex items-center gap-3">
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-[12px] bg-primary text-[22px] text-on-primary">
+          <CrownSimpleIcon weight="fill" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <div className="text-headline text-label">{t(OB.paywall.card)}</div>
+          <div className="text-subhead text-label-2">{t(OB.paywall.cardSub, { price: formatEUR(trial.price, lang) })}</div>
+          <div className="mt-1 inline-flex items-center gap-0.5 text-subhead font-semibold text-primary">
+            {t(OB.paywall.cardCta)}
+            <CaretRightIcon weight="bold" className="text-[12px]" />
+          </div>
+        </div>
+      </Card>
+    </div>
   )
 }
 

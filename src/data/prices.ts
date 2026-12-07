@@ -121,3 +121,28 @@ export const prices: PriceTable = build()
 
 /** € per ingredient unit (g, ml or pc) at a store. */
 export const unitPrice = (id: IngredientId, store: StoreId): number => prices[store][id] / ingredients[id].pack.size
+
+// ---------- V2: offers and price freshness (reviewer feedback: "are the prices real and up to date?") ----------
+/**
+ * This week's offers, per store (demo). The table price above already IS the offer price for these items;
+ * `pct` is the discount on the usual shelf price, so totals do not change.
+ */
+export const OFFERS: Record<StoreId, Partial<Record<IngredientId, number>>> = {
+  lidl: { 'olive-oil': 0.2, yogurt: 0.25, 'chicken-legs': 0.15 },
+  sklavenitis: { feta: 0.2, potatoes: 0.15, 'minced-meat': 0.1 },
+  ab: { 'pasta-no2': 0.3, milk: 0.15, honey: 0.2 },
+  mymarket: { 'canned-tomatoes': 0.25, eggs: 0.1, rice: 0.2 },
+}
+
+/** The offer on an item at a store: discount and the usual price per pack. */
+export function offerOf(store: StoreId, id: IngredientId): { pct: number; was: number } | undefined {
+  const pct = OFFERS[store][id]
+  if (!pct) return undefined
+  return { pct, was: Math.round((prices[store][id] / (1 - pct)) * 100) / 100 }
+}
+
+/** Where the (demo) prices come from and when they were refreshed. Shown under the store comparison. */
+export const PRICE_INFO = {
+  updated: { el: 'σήμερα, 07:00', en: 'today, 07:00' },
+  source: { el: 'φυλλάδια προσφορών και e-shop των αλυσίδων', en: 'the chains’ weekly leaflets and online shops' },
+}

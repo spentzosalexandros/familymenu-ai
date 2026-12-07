@@ -41,8 +41,8 @@ const RESERVED = new Set([
 ])
 const DAYS: DayId[] = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun']
 const SCREENS: PushScreenId[] = ['recipe', 'child']
-const SHEETS: SheetId[] = ['swap', 'compare', 'share', 'feedback', 'profile', 'presenter', 'kit']
-const MODALS: ModalId[] = ['cook', 'recap']
+const SHEETS: SheetId[] = ['swap', 'compare', 'share', 'feedback', 'profile', 'presenter', 'kit', 'why']
+const MODALS: ModalId[] = ['cook', 'recap', 'paywall']
 
 const pick = <T extends string>(v: string | null, list: readonly T[]): T | undefined =>
   v && (list as readonly string[]).includes(v) ? (v as T) : undefined

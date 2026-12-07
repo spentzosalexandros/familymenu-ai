@@ -23,6 +23,7 @@ export const S = {
   profile: { el: 'Προφίλ και ρυθμίσεις', en: 'Profile & settings' },
   indicativePrices: { el: 'Ενδεικτικές τιμές', en: 'Indicative prices' },
   safeFor: { el: 'Ασφαλές για {names}', en: 'Safe for {names}' },
+  why: { el: 'Γιατί;', en: 'Why?' },
   notification: { el: 'Ειδοποίηση', en: 'Notification' },
   routeError: {
     title: { el: 'Κάτι δεν πήγε καλά εδώ', en: 'Something went wrong here' },

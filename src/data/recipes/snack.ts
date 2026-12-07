@@ -9,8 +9,6 @@ export const snackDefs: RecipeDef[] = [
     minutes: 3,
     tags: ['quick', 'budget', 'fasting'],
     foodTags: ['bread', 'fruit'],
-    kcal: 270,
-    protein: 7,
     ing: [
       ['koulouri', 4],
       ['apples', 4],
@@ -32,8 +30,6 @@ export const snackDefs: RecipeDef[] = [
     minutes: 10,
     tags: ['quick', 'kid-favorite'],
     foodTags: ['cheese', 'bread'],
-    kcal: 330,
-    protein: 18,
     ing: [
       ['toast-bread', 8, 'φέτες', 'slices'],
       ['turkey', 120],
@@ -56,8 +52,6 @@ export const snackDefs: RecipeDef[] = [
     minutes: 10,
     tags: ['fasting', 'quick', 'budget'],
     foodTags: ['fruit', 'banana'],
-    kcal: 160,
-    protein: 2,
     ing: [
       ['apples', 1],
       ['bananas', 1],
@@ -84,8 +78,7 @@ export const snackDefs: RecipeDef[] = [
     active: 10,
     tags: ['kid-favorite', 'make-ahead', 'fasting'],
     foodTags: ['honey', 'banana'],
-    kcal: 260,
-    protein: 5,
+    portions: 12,
     ing: [
       ['oats', 250],
       ['honey', 100],
@@ -116,8 +109,7 @@ export const snackDefs: RecipeDef[] = [
     difficulty: 'medium',
     tags: ['kid-favorite', 'family-classic', 'make-ahead'],
     foodTags: ['cheese', 'pie'],
-    kcal: 400,
-    protein: 14,
+    portions: 8,
     ing: [
       ['flour', 250],
       ['baking-powder', 10],
@@ -152,8 +144,6 @@ export const snackDefs: RecipeDef[] = [
     minutes: 5,
     tags: ['quick', 'kid-favorite'],
     foodTags: ['yogurt', 'fruit'],
-    kcal: 220,
-    protein: 14,
     ing: [
       ['yogurt', 500],
       ['grapes', 200],
@@ -176,8 +166,6 @@ export const snackDefs: RecipeDef[] = [
     minutes: 3,
     tags: ['quick', 'budget', 'fasting'],
     foodTags: ['fruit', 'bread'],
-    kcal: 210,
-    protein: 5,
     ing: [
       ['breadsticks', 120],
       ['grapes', 400],
@@ -199,8 +187,7 @@ export const snackDefs: RecipeDef[] = [
     active: 15,
     tags: ['hidden-veg', 'make-ahead', 'kid-favorite', 'fasting'],
     foodTags: ['hidden-veg'],
-    kcal: 270,
-    protein: 3,
+    portions: 12,
     ing: [
       ['carrots', 250],
       ['flour', 250],
@@ -221,5 +208,33 @@ export const snackDefs: RecipeDef[] = [
       ['Γέμισε τις θήκες ως τα ¾ και ψήσε 22–25 λεπτά.', 'Fill the cases ¾ full and bake for 22–25 minutes.'],
     ],
     tip: ['Τριμμένο ψιλά, το καρότο δεν φαίνεται· απλώς κάνει το κέικ πιο ζουμερό.', 'Finely grated, the carrot disappears and just makes the cake moister.'],
+  },
+  // ---- V2 (more choices, reviewer team 1) ----
+  {
+    id: 'orange-cookies',
+    el: 'Κουλουράκια πορτοκαλιού',
+    en: 'Orange butter cookies (koulourakia)',
+    slots: ['snack'],
+    minutes: 45,
+    active: 20,
+    tags: ['make-ahead', 'family-classic'],
+    foodTags: ['baking'],
+    portions: 12,
+    ing: [
+      ['flour', 500],
+      ['butter', 125],
+      ['sugar', 150],
+      ['eggs', 2],
+      ['oranges', 1, 'ξύσμα και χυμός', 'zest and juice'],
+      ['baking-powder', 10],
+    ],
+    steps: [
+      ['Χτύπα το μαλακό βούτυρο με τη ζάχαρη, μέχρι να αφρατέψει.', 'Beat the soft butter with the sugar until fluffy.'],
+      ['Πρόσθεσε τα αυγά ένα ένα και μετά το ξύσμα και τον χυμό του πορτοκαλιού.', 'Add the eggs one at a time, then the orange zest and juice.'],
+      ['Ρίξε σιγά σιγά το αλεύρι με το μπέικιν πάουντερ και ζύμωσε μια μαλακή ζύμη.', 'Gradually add the flour and baking powder and knead a soft dough.'],
+      ['Πλάσε κορδονάκια, στρίψ’ τα σε κουλουράκια και βάλ’ τα σε ταψί με λαδόχαρτο.', 'Roll thin ropes, twist them into koulourakia and lay them on a lined tray.'],
+      ['Ψήσε στους 180 °C για 18–20 λεπτά, μέχρι να ροδίσουν ελαφρά. Κρατούν μια εβδομάδα σε κουτί.', 'Bake at 180 °C for 18–20 minutes, until lightly golden. They keep for a week in a tin.'],
+    ],
+    tip: ['Άσε τα παιδιά να πλάσουν τα δικά τους σχήματα· ό,τι φτιάχνουν μόνα τους, το τρώνε πιο εύκολα.', 'Let the kids shape their own: what they make themselves, they eat more happily.'],
   },
 ]

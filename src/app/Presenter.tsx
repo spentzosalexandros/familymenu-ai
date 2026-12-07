@@ -40,6 +40,11 @@ const P = {
     en: 'On a phone: long-press the clock for these controls.',
   },
   sheetTitle: { el: 'Παρουσίαση', en: 'Presenter' },
+  // V2 (reviewer team 1): the app is made for a phone, so offer it as a QR code
+  qrTitle: { el: 'Δοκίμασέ τη στο κινητό σου', en: 'Try it on your phone' },
+  qrBody: { el: 'Φτιαγμένη για κινητό: σκάναρε τον κωδικό με την κάμερα.', en: 'Made for phones: scan the code with your camera.' },
+  qrHint: { el: 'iPhone: Κοινοποίηση → Στην οθόνη Αφετηρίας', en: 'iPhone: Share → Add to Home Screen' },
+  qrAlt: { el: 'QR κωδικός για την εφαρμογή στο κινητό', en: 'QR code for the app on a phone' },
 }
 
 export const PALETTE_INFO: Record<Palette, { name: L10n; primary: string; accent: string; bg: string }> = {
@@ -207,6 +212,15 @@ export function PresenterPanel() {
           <p className="text-footnote text-label-2">{t(P.subtitle)}</p>
         </div>
       </header>
+      <div className="mb-5 flex items-center gap-3 rounded-[16px] bg-bg-grouped-2 p-2.5 shadow-card">
+        {/* 82 px = 41 modules × 2: whole pixels, so phone cameras read it off a 1× screen */}
+        <img src={asset('/qr-live.svg')} alt={t(P.qrAlt)} width={82} height={82} className="size-[82px] shrink-0 rounded-[6px]" />
+        <div className="min-w-0">
+          <h2 className="text-subhead font-semibold text-label">{t(P.qrTitle)}</h2>
+          <p className="text-footnote leading-[17px] text-label-2">{t(P.qrBody)}</p>
+          <p className="mt-0.5 text-caption text-label-3">{t(P.qrHint)}</p>
+        </div>
+      </div>
       <PresenterControls />
       <p className="mt-2 px-1 text-caption text-label-3">{t(P.phoneHint)}</p>
     </aside>

@@ -1,4 +1,4 @@
-// All 44 catalog recipes (BUILD-SPEC §2), keyed by their fixed ids.
+// All catalog recipes (44 in V1, +8 in V2), keyed by their fixed ids.
 import type { Recipe } from '../types.ts'
 import { breakfastDefs } from './breakfast.ts'
 import { buildRecipe } from './define.ts'

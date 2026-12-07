@@ -213,7 +213,8 @@ export function AllergiesStep() {
                   </div>
                 </div>
               </div>
-              <div className="ios-hscroll mt-2.5 flex gap-2 px-3.5">
+              {/* V2: chips wrap onto lines, so every allergen is visible without sideways scrolling (reviewer team 2) */}
+              <div className="mt-2.5 flex flex-wrap gap-2 px-3.5">
                 {onboarding.allergens.map((a) => (
                   <Chip key={a.id} size="sm" emoji={a.emoji} tone="tinted" selected={list.includes(a.id)} onToggle={() => d.toggleAllergy(m.key, a.id)}>
                     {t(a.label)}

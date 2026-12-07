@@ -1,11 +1,12 @@
 import { BasketIcon, CalendarDotsIcon, ForkKnifeIcon, UsersThreeIcon } from '@phosphor-icons/react'
 import type { Icon } from '@phosphor-icons/react'
 import { clsx } from 'clsx'
+import { useEffect } from 'react'
 import { S, useT } from '../i18n'
 import type { TabId } from '../store'
 import { TABS, useAppStore } from '../store'
 import { TAB_BAR_H, useDevice } from './device'
-import { setTab } from './nav'
+import { openModal, setTab } from './nav'
 import { NavStack } from './NavStack'
 
 const ICONS: Record<TabId, Icon> = {
@@ -15,10 +16,31 @@ const ICONS: Record<TabId, Icon> = {
   family: UsersThreeIcon,
 }
 
+/**
+ * V2 (reviewer team 2: "the paywall came before I'd seen anything"): onboarding ends in a free preview.
+ * The trial is offered once, when the user leaves the Week or Shop tab after having seen both; after that
+ * only from the card on Today and from the profile.
+ */
+function usePaywallNudge() {
+  useEffect(
+    () =>
+      useAppStore.subscribe((s, prev) => {
+        if (s.tab === prev.tab || (prev.tab !== 'week' && prev.tab !== 'shop')) return
+        if (!s.onboarding.done || s.subscription.status !== 'none' || s.subscription.prompted) return
+        // both seen BEFORE this switch: Week → Shop doesn't count, Shop → anywhere after Week does
+        if (!prev.visited.includes('week') || !prev.visited.includes('shop') || s.presented.length) return
+        s.markPaywallPrompted()
+        window.setTimeout(() => openModal('paywall'), 350)
+      }),
+    [],
+  )
+}
+
 /** The app: one navigation stack per tab (mounted on first visit, kept alive) + the tab bar. */
 export function Shell() {
   const tab = useAppStore((s) => s.tab)
   const visited = useAppStore((s) => s.visited)
+  usePaywallNudge()
   return (
     <div className="absolute inset-0 overflow-hidden bg-bg-grouped">
       {TABS.map((id) => (visited.includes(id) || id === tab ? <NavStack key={id} tab={id} active={id === tab} /> : null))}

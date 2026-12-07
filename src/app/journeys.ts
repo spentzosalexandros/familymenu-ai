@@ -23,8 +23,8 @@ export const JOURNEYS: Journey[] = [
     emoji: '👋',
     title: { el: 'Πρώτη γνωριμία', en: 'First run' },
     description: {
-      el: 'Από το καλωσόρισμα στο έτοιμο πλάνο και τη δωρεάν δοκιμή.',
-      en: 'From welcome to a ready plan and the free trial.',
+      el: 'Από το καλωσόρισμα στο έτοιμο πλάνο. Η δωρεάν δοκιμή προτείνεται αφού δεις την Εβδομάδα και τα Ψώνια.',
+      en: 'From welcome to a ready plan. The free trial is offered after you’ve seen the Week and Shop tabs.',
     },
     run: () => {
       getState().restartOnboarding('welcome')
@@ -48,8 +48,8 @@ export const JOURNEYS: Journey[] = [
     emoji: '🔄',
     title: { el: 'Αλλαγή γεύματος', en: 'Swap a meal' },
     description: {
-      el: 'Τρεις ασφαλείς εναλλακτικές με κόστος και αναίρεση με ένα άγγιγμα.',
-      en: 'Three safe alternatives with cost and one-tap undo.',
+      el: 'Ασφαλείς εναλλακτικές, τι αλλάζει στη λίστα και στο κόστος, και αναίρεση με ένα άγγιγμα.',
+      en: 'Safe alternatives, what changes on the list and in the cost, and one-tap undo.',
     },
     run: () => {
       prepare({ day: 'tue', time: '9:41' })
@@ -61,8 +61,8 @@ export const JOURNEYS: Journey[] = [
     emoji: '🧺',
     title: { el: 'Έξυπνα ψώνια', en: 'Smart shopping' },
     description: {
-      el: 'Λίστα ανά διάδρομο και σύγκριση τιμών σε 4 σούπερ μάρκετ.',
-      en: 'A list by aisle and price comparison across 4 supermarkets.',
+      el: 'Λίστα ανά διάδρομο με αναζήτηση και προσφορές, και σύγκριση τιμών σε 4 σούπερ μάρκετ.',
+      en: 'A list by aisle with search and offers, and price comparison across 4 supermarkets.',
     },
     run: () => {
       prepare({ day: 'tue', time: '18:05' })

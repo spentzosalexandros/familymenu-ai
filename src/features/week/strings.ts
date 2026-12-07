@@ -72,6 +72,7 @@ export const T = {
   filterFasting: { el: 'Νηστίσιμο', en: 'Fasting' },
   filterKids: { el: 'Αγαπημένο παιδιών', en: 'Kids’ favourite' },
   sameCost: { el: 'Ίδιο κόστος', en: 'Same cost' },
+  nearSameCost: { el: 'Σχεδόν ίδιο κόστος ({v})', en: 'About the same ({v})' },
   deltaWeek: { el: '{v} την εβδομάδα', en: '{v} a week' },
   choose: { el: 'Επιλογή', en: 'Choose' },
   chosen: { el: 'Επιλέχθηκε', en: 'Chosen' },
@@ -90,6 +91,18 @@ export const T = {
     en: 'Cooked as a double batch: the leftovers {day} follow the swap.',
   },
   swappedToast: { el: 'Άλλαξε σε {name}', en: 'Swapped to {name}' },
+  // V2: cost explanation + all options
+  costWhyTitle: { el: 'Τι αλλάζει στη λίστα', en: 'What changes on the list' },
+  packMore: { el: '+{n} συσκευασία {name} ({pack})', en: '+{n} pack of {name} ({pack})' },
+  packNew: { el: 'Νέο: {name} ({pack})', en: 'New: {name} ({pack})' },
+  packLess: { el: '−{n} συσκευασία {name}', en: '−{n} pack of {name}' },
+  packGone: { el: 'Βγαίνει: {name}', en: 'Off the list: {name}' },
+  moreChanges: { el: 'και {n} ακόμα', en: 'and {n} more' },
+  costHow: {
+    el: 'Το κόστος της εβδομάδας μετράει ολόκληρες συσκευασίες: μια φθηνότερη μερίδα μπορεί να θέλει μια νέα συσκευασία.',
+    en: 'The week’s cost counts whole packs: a cheaper serving can still need a new pack.',
+  },
+  showAll: { el: 'Όλες οι επιλογές ({n})', en: 'All options ({n})' },
   notFound: { el: 'Δεν βρέθηκε το γεύμα', en: 'Meal not found' },
   slotDay: { el: '{day} · {slot}', en: '{day} · {slot}' },
 } as const

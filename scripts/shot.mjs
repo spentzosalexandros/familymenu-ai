@@ -24,6 +24,7 @@
  *   --dark-os             emulate prefers-color-scheme: dark
  *   --reduced-motion      emulate prefers-reduced-motion: reduce
  *   --shots <file.json>   batch: [{ "url", "out", "desktop"?, "wait"?, "actions"?: [...] }]
+ *                         actions: click, clickText, wait, press, type { selector, text }, longpress, scroll, drag
  *
  * Actions (JSON): { "click": "css" } · { "clickText": "Αλλαγή" } · { "wait": 400 } ·
  *   { "press": "Escape" } · { "longpress": "css", "ms": 700 } · { "scroll": { "selector": ".ios-scroll", "y": 400 } } ·
@@ -108,6 +109,9 @@ async function runAction(page, act) {
     await sleep(act.wait)
   } else if (act.press) {
     await page.keyboard.press(act.press)
+  } else if (act.type) {
+    await page.waitForSelector(act.type.selector, { visible: true, timeout: 5000 })
+    await page.type(act.type.selector, act.type.text)
   } else if (act.longpress) {
     const el = await page.waitForSelector(act.longpress, { visible: true, timeout: 5000 })
     const b = await el.boundingBox()

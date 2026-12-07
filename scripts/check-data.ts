@@ -102,6 +102,15 @@ const CATALOG: [string, string, string][] = [
   ['buttered-pasta', 'Μακαρόνια με βούτυρο και τυρί', 'Buttered pasta with cheese'],
   ['chicken-wraps', 'Τορτίγιες με κοτόπουλο και λαχανικά', 'Chicken & veggie wraps'],
   ['greens-pie', 'Χορτόπιτα νηστίσιμη', 'Fasting greens pie'],
+  // V2: more choices (reviewer feedback)
+  ['oat-porridge', 'Χυλός βρώμης με μπανάνα και μέλι', 'Oat porridge with banana & honey'],
+  ['orange-cookies', 'Κουλουράκια πορτοκαλιού', 'Orange butter cookies (koulourakia)'],
+  ['chicken-kokkinisto', 'Κοτόπουλο κοκκινιστό με μακαρόνια', 'Chicken in tomato sauce with spaghetti'],
+  ['pork-celery-lemon', 'Χοιρινό με σέλινο αυγολέμονο', 'Pork with celery in egg-lemon sauce'],
+  ['briam', 'Μπριάμ με πατάτες', 'Briam (Greek roast vegetables)'],
+  ['leek-rice', 'Πρασόρυζο', 'Leek & rice (prasorizo)'],
+  ['spaghetti-tomato', 'Μακαρόνια με σάλτσα ντομάτας', 'Spaghetti with tomato sauce'],
+  ['chicken-nuggets', 'Κοτομπουκιές φούρνου με πατάτες', 'Oven chicken nuggets with potatoes'],
 ]
 
 section('Catalog & recipes')
@@ -131,7 +140,12 @@ for (const r of Object.values(recipes)) {
   if (union.size !== r.allergens.length || r.allergens.some((a) => !union.has(a))) fail(`${r.id}: allergens ≠ union of ingredient allergens`)
   if (r.tags.includes('fasting') && !isFastingFriendly(r.id)) fail(`${r.id}: tagged fasting but has meat/fish/dairy/eggs`)
   if (!r.kidTip) warn(`${r.id}: no kid tip`)
-  if (!r.nutrition.kcal || !r.nutrition.protein) fail(`${r.id}: nutrition missing`)
+  // nutrition is computed from the ingredients (V2): plausible per portion, and kcal ≈ 4·protein + 4·carbs + 9·fat
+  const nu = r.nutrition
+  if (!nu.kcal || !nu.protein || !nu.carbs || !nu.fat) fail(`${r.id}: nutrition missing`)
+  if (nu.kcal < 150 || nu.kcal > 1200) fail(`${r.id}: ${nu.kcal} kcal per portion (want 150–1200)`)
+  const macroKcal = 4 * nu.protein + 4 * nu.carbs + 9 * nu.fat
+  if (Math.abs(macroKcal - nu.kcal) / nu.kcal > 0.1) fail(`${r.id}: kcal ${nu.kcal} vs macros ${macroKcal}`)
   for (const t of r.foodTags) if (!foodTagInfo[t]) fail(`${r.id}: food tag "${t}" has no label in foodTagInfo`)
   for (const s of [...r.steps, r.name, ...(r.kidTip ? [r.kidTip] : [])]) if (!s.el.trim() || !s.en.trim()) fail(`${r.id}: empty text`)
 }
@@ -257,7 +271,7 @@ for (const c of reasonChecks) {
   // the week total (pack-rounded) must not contradict the copy either: the budget bar moves with it
   const mealId = c.where.split('→')[0]
   const planDelta = c.from === c.to ? 0 : swapCostDelta(initialPlan, mealId, c.to)
-  if (/Ίδιο κόστος/.test(c.el) && (Math.abs(delta) > 0.6 || Math.abs(planDelta) > 1)) fail(`${c.where}: "Ίδιο κόστος" but Δ meal ${eur(delta)}, Δ week ${eur(planDelta)}`)
+  if (/ίδιο κόστος/i.test(c.el) && (Math.abs(delta) > 0.6 || Math.abs(planDelta) > 1)) fail(`${c.where}: "Ίδιο κόστος" but Δ meal ${eur(delta)}, Δ week ${eur(planDelta)}`)
   if (/οικονομικό|φθηνό(?!τερο από το ντελίβερι)/.test(c.el) && !(delta < 0 && planDelta <= 0.5)) fail(`${c.where}: claims cheaper but Δ meal ${eur(delta)}, Δ week ${eur(planDelta)}`)
   if (c.from !== c.to) console.log(`  ${c.where.padEnd(34)} Δ meal ${eur(delta).padStart(8)} · Δ week ${eur(planDelta).padStart(8)}`)
 }

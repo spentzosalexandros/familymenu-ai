@@ -35,7 +35,7 @@ export const alternatives: Alternatives = {
     a('cheese-pie', 'Σπιτική τυρόπιτα, αγαπημένη και των δύο', 'Homemade cheese pie, a favourite of both'),
   ],
   'tue-lunch': [
-    a('spaghetti-bolognese', 'Ίδιο κόστος, ο Νίκος λατρεύει κιμά', 'Same cost, Nikos loves minced meat'),
+    a('spaghetti-bolognese', 'Σχεδόν ίδιο κόστος, ο Νίκος λατρεύει κιμά', 'About the same cost, Nikos loves minced meat'),
     a('chicken-avgolemono', 'Πιο ελαφρύ, έτοιμο σε 40’', 'Lighter, ready in 40’'),
     a('chicken-hilopites', 'Μικρά, μαλακά ζυμαρικά, σαν το κριθαράκι που αγαπά η Ελένη', 'Small, soft pasta, like the orzo Eleni loves'),
   ],

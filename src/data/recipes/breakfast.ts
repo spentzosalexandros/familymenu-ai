@@ -9,8 +9,6 @@ export const breakfastDefs: RecipeDef[] = [
     minutes: 5,
     tags: ['quick', 'kid-favorite'],
     foodTags: ['yogurt', 'banana', 'honey'],
-    kcal: 290,
-    protein: 15,
     ing: [
       ['yogurt', 600],
       ['bananas', 2],
@@ -37,8 +35,6 @@ export const breakfastDefs: RecipeDef[] = [
     minutes: 20,
     tags: ['kid-favorite'],
     foodTags: ['banana', 'eggs'],
-    kcal: 330,
-    protein: 13,
     ing: [
       ['oats', 160],
       ['bananas', 2, 'πολύ ώριμες', 'very ripe'],
@@ -72,8 +68,6 @@ export const breakfastDefs: RecipeDef[] = [
     minutes: 5,
     tags: ['fasting', 'quick', 'budget'],
     foodTags: ['bread', 'honey'],
-    kcal: 330,
-    protein: 9,
     ing: [
       ['bread', 300],
       ['tahini', 80],
@@ -100,8 +94,6 @@ export const breakfastDefs: RecipeDef[] = [
     minutes: 12,
     tags: ['quick', 'budget'],
     foodTags: ['eggs', 'bread'],
-    kcal: 290,
-    protein: 15,
     ing: [
       ['eggs', 6],
       ['rusks', 100],
@@ -128,8 +120,6 @@ export const breakfastDefs: RecipeDef[] = [
     minutes: 10,
     tags: ['quick', 'kid-favorite'],
     foodTags: ['cheese', 'bread'],
-    kcal: 390,
-    protein: 16,
     ing: [
       ['toast-bread', 8, 'φέτες', 'slices'],
       ['kasseri', 150],
@@ -155,8 +145,6 @@ export const breakfastDefs: RecipeDef[] = [
     minutes: 25,
     tags: ['kid-favorite', 'family-classic', 'fasting'],
     foodTags: ['honey', 'bread'],
-    kcal: 420,
-    protein: 7,
     ing: [
       ['flour', 250],
       ['baking-powder', 10],
@@ -189,8 +177,6 @@ export const breakfastDefs: RecipeDef[] = [
     minutes: 15,
     tags: ['quick', 'budget'],
     foodTags: ['eggs', 'bread', 'cheese'],
-    kcal: 370,
-    protein: 21,
     ing: [
       ['eggs', 6],
       ['milk', 50],
@@ -215,8 +201,6 @@ export const breakfastDefs: RecipeDef[] = [
     minutes: 3,
     tags: ['quick', 'budget'],
     foodTags: ['bread'],
-    kcal: 340,
-    protein: 14,
     ing: [
       ['koulouri', 4],
       ['milk', 800],
@@ -230,5 +214,29 @@ export const breakfastDefs: RecipeDef[] = [
       ['Σέρβιρε με το κουλούρι, ολόκληρο ή κομμένο στη μέση για τα μικρά χεράκια.', 'Serve with the koulouri, whole or halved for little hands.'],
     ],
     tip: ['Αν αργήσατε, το κουλούρι τρώγεται και στον δρόμο για το σχολείο.', 'Running late? The koulouri can be eaten on the way to school.'],
+  },
+  // ---- V2 (more choices, reviewer team 1) ----
+  {
+    id: 'oat-porridge',
+    el: 'Χυλός βρώμης με μπανάνα και μέλι',
+    en: 'Oat porridge with banana & honey',
+    slots: ['breakfast'],
+    minutes: 10,
+    tags: ['kid-favorite', 'budget'],
+    foodTags: ['banana', 'honey'],
+    ing: [
+      ['oats', 160],
+      ['milk', 800],
+      ['bananas', 2],
+      ['honey', 40],
+      ['cinnamon', 1, 'μια πρέζα', 'a pinch'],
+    ],
+    steps: [
+      ['Βάλε τη βρώμη με το γάλα σε κατσαρολάκι, σε μέτρια φωτιά.', 'Put the oats and the milk in a small pan over a medium heat.'],
+      ['Ανακάτευε 5–6 λεπτά, μέχρι να πήξει σαν κρέμα.', 'Stir for 5–6 minutes, until thick and creamy.'],
+      ['Λιώσε τη μισή μπανάνα μέσα στον χυλό· τον γλυκαίνει χωρίς ζάχαρη.', 'Mash half a banana into the porridge: it sweetens it without sugar.'],
+      ['Μοίρασε σε μπολ και βάλε από πάνω φέτες μπανάνα, λίγο μέλι και μια πρέζα κανέλα.', 'Divide into bowls and top with banana slices, a little honey and a pinch of cinnamon.'],
+    ],
+    tip: ['Άσε την Ελένη να «ζωγραφίσει» μια φατσούλα με τις φέτες μπανάνας.', 'Let Eleni “draw” a smiley face with the banana slices.'],
   },
 ]

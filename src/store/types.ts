@@ -23,9 +23,9 @@ export const TABS: TabId[] = ['today', 'week', 'shop', 'family']
 /** Screens pushed on a tab's navigation stack. */
 export type PushScreenId = 'recipe' | 'child'
 /** Sheets (BUILD-SPEC §3) + the presenter controls sheet used on phones + the UI-kit gallery (dev aid). */
-export type SheetId = 'swap' | 'compare' | 'share' | 'feedback' | 'profile' | 'presenter' | 'kit'
+export type SheetId = 'swap' | 'compare' | 'share' | 'feedback' | 'profile' | 'presenter' | 'kit' | 'why'
 /** Full-screen modals. */
-export type ModalId = 'cook' | 'recap'
+export type ModalId = 'cook' | 'recap' | 'paywall'
 
 export type Params = Record<string, string | undefined>
 export type Detent = 'medium' | 'large'
@@ -101,7 +101,6 @@ export const ONBOARDING_STEPS = [
   'location',
   'generating',
   'ready',
-  'paywall',
 ] as const
 export type OnboardingStep = (typeof ONBOARDING_STEPS)[number]
 
@@ -146,7 +145,11 @@ export type DemoState = {
     last: LearningResult | null
   }
   clock: { day: DayId; minutes: number }
-  subscription: { status: 'none' | 'trial'; trialStart: string | null }
+  /**
+   * V2: onboarding ends WITHOUT the trial (status 'none' = free preview of the first plan). The paywall is offered
+   * once the user has seen the Week and the Shop tabs (`prompted`), and from a card on Today until they accept.
+   */
+  subscription: { status: 'none' | 'trial'; trialStart: string | null; prompted?: boolean }
 }
 
 export type NavState = {

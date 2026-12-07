@@ -1,6 +1,6 @@
 # Image credits
 
-All photos come from Wikimedia Commons and are used under the licence shown (public domain, CC0, CC BY or CC BY-SA). Each file is the Commons 960 px server-side thumbnail of the original; `oat-honey-bar.jpg` and `spinach-rice.jpg` were also re-encoded as JPEG to stay under 300 KB. No other changes were made. CC BY-SA works stay under the same licence.
+All photos come from Wikimedia Commons and are used under the licence shown (public domain, CC0, CC BY or CC BY-SA). Each file is the Commons 960 px server-side thumbnail of the original; `spinach-rice.jpg` was also re-encoded as JPEG to stay under 300 KB, and `chicken-giouvetsi.jpg` is a crop of the 1920 px version (only the orzo, without the meat on the left of the original). No other changes were made. CC BY-SA works stay under the same licence.
 
 Format: file | source page | author | licence
 
@@ -8,14 +8,17 @@ Format: file | source page | author | licence
 - `food/baked-giant-beans.jpg` | https://commons.wikimedia.org/wiki/File:Gigandes_plaki.jpg | Hevesli | Public domain
 - `food/boiled-eggs-toast.jpg` | https://commons.wikimedia.org/wiki/File:-2019-12-06_Boiled_egg_with_toasted_soliders,_Trimingham.JPG | Kolforn | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 - `food/breadsticks-grapes.jpg` | https://commons.wikimedia.org/wiki/File:Soepstengels_(3871017999).jpg | Sander van der Wel from Netherlands | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
+- `food/briam.jpg` | https://commons.wikimedia.org/wiki/File:Greek_Briam_%E2%80%93_Traditional_Oven-Roasted_Vegetables.jpg | Christin568 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 - `food/burgers-potatoes.jpg` | https://commons.wikimedia.org/wiki/File:Bifteki_mit_frittierten_Kartoffeln_und_Tsatsiki_(IMG_20250217_132109).jpg | Simon Legner (User:simon04) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 - `food/buttered-pasta.jpg` | https://commons.wikimedia.org/wiki/File:Spaghetti,_cooked,_with_butter_and_Parmesan.jpg | Bodhi Peace | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 - `food/carrot-muffins.jpg` | https://commons.wikimedia.org/wiki/File:Carrot_Cake_Muffins_(4135137580).jpg | Veganbaking.net from USA | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
 - `food/cheese-pie.jpg` | https://commons.wikimedia.org/wiki/File:Tiropita_Greek_dish.jpg | Tanya Bakogiannis | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0)
 - `food/cheese-toast-juice.jpg` | https://commons.wikimedia.org/wiki/File:Grilled_Cheese_Sandwich_(16938984390).jpg | Willis Lam | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
 - `food/chicken-avgolemono.jpg` | https://commons.wikimedia.org/wiki/File:Athenian_Grill_-_April_2023_-_Sarah_Stierch_09.jpg | Missvain | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)
-- `food/chicken-giouvetsi.jpg` | https://commons.wikimedia.org/wiki/File:Giouvetsi.JPG | Robert Kindermann | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5)
+- `food/chicken-giouvetsi.jpg` | https://commons.wikimedia.org/wiki/File:Giouvetsi.JPG | Robert Kindermann | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5) | cropped
 - `food/chicken-hilopites.jpg` | https://commons.wikimedia.org/wiki/File:Chicken_with_hilopites.JPG | Badseed | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+- `food/chicken-kokkinisto.jpg` | https://commons.wikimedia.org/wiki/File:HK_food_lunch_Chicken_meat_Tomato_%E6%84%8F%E5%A4%A7%E5%88%A9%E7%B2%89_Spaghetti_disk_March_2018_IX1_04.jpg | Wai Kam Geiamnsl | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `food/chicken-nuggets.jpg` | https://commons.wikimedia.org/wiki/File:Papas_fritas_caseras_y_nuggets_de_pollo_en_platos_con_papel_madera.jpg | Horacio Cambeiro | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
 - `food/chicken-wraps.jpg` | https://commons.wikimedia.org/wiki/File:Smoked_chicken_and_avocado_wrap.jpg | Takeaway | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
 - `food/chickpea-fritters.jpg` | https://commons.wikimedia.org/wiki/File:Falafel_(49728839526).jpg | やましこ | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
 - `food/chickpea-soup.jpg` | https://commons.wikimedia.org/wiki/File:Potaje_de_verano-Toro.JPG | Tamorlan | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
@@ -30,17 +33,22 @@ Format: file | source page | author | licence
 - `food/horiatiki-salad.jpg` | https://commons.wikimedia.org/wiki/File:Horiatiki_salad.jpg | Scudsvlad | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 - `food/koulouri-apple.jpg` | https://commons.wikimedia.org/wiki/File:Simit-2x.JPG | Barbarossa (Wikimedia Commons user) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
 - `food/koulouri-milk.jpg` | https://commons.wikimedia.org/wiki/File:Simit_(rectangular).jpg | E4024 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `food/leek-rice.jpg` | https://commons.wikimedia.org/wiki/File:Prasorizo.jpg | Andrzej 22 | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en)
 - `food/lemon-chicken-potatoes.jpg` | https://commons.wikimedia.org/wiki/File:Chicken_leg_quarter_20260412_145303.jpg | Vauia Rex | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en)
 - `food/lentil-soup.jpg` | https://commons.wikimedia.org/wiki/File:Amy%27s_lentil_vegetable_soup.jpg | Mx. Granger | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en)
 - `food/meatballs-pilaf.jpg` | https://commons.wikimedia.org/wiki/File:K%C3%B6fte_with_pilav.jpg | E4024 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
-- `food/oat-honey-bar.jpg` | https://commons.wikimedia.org/wiki/File:Granola_bars.jpg | LironOmri12 | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- `food/oat-honey-bar.jpg` | https://commons.wikimedia.org/wiki/File:Flapjack_tray.jpg | sk8geek | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
 - `food/oat-pancakes.jpg` | https://commons.wikimedia.org/wiki/File:Banana_on_pancake.jpg | Brandon Martin-Anderson | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
+- `food/oat-porridge.jpg` | https://commons.wikimedia.org/wiki/File:Banana_oatmeal_2.jpg | Shisma | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)
 - `food/omelette-bread.jpg` | https://commons.wikimedia.org/wiki/File:Omelette_with_bread_and_parsley_02.jpg | Krzysztof Golik | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `food/orange-cookies.jpg` | https://commons.wikimedia.org/wiki/File:%CE%9A%CE%BF%CF%85%CE%BB%CE%BF%CF%85%CF%81%CE%AC%CE%BA%CE%B9%CE%B1.JPG | Xoristzatziki | Public domain
 - `food/orzo-tomato.jpg` | https://commons.wikimedia.org/wiki/File:Thalassino_Youvetsi_close-up_-_Hellenic_Republic_AUD24.jpg | Alpha | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
 - `food/pastitsio.jpg` | https://commons.wikimedia.org/wiki/File:Pastitsio_homemade.jpg | Sam Bailey | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `food/pork-celery-lemon.jpg` | https://commons.wikimedia.org/wiki/File:Xoirino_me_praso.jpg | Antonio Fajardo López (Fajardoalacant) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
 - `food/potato-omelette.jpg` | https://commons.wikimedia.org/wiki/File:Tortilla_de_patatas,_Poznan.JPG | MOs810 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 - `food/souvlaki-pita.jpg` | https://commons.wikimedia.org/wiki/File:Souvlaki_in_Athens.JPG | Miyagawa | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 - `food/spaghetti-bolognese.jpg` | https://commons.wikimedia.org/wiki/File:Spaghetti_Bolognese_von_Unico_Tauberbischofsheim.jpg | Triplec85 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- `food/spaghetti-tomato.jpg` | https://commons.wikimedia.org/wiki/File:Spaghetti_al_pomodoro,_icona_della_cucina_italiana_nel_mondo._.jpg | Silvimelo | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 - `food/spinach-pies.jpg` | https://commons.wikimedia.org/wiki/File:Little_spinach_pies_for_a_pot_luck_(20265738272).jpg | terri_bateman | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en)
 - `food/spinach-rice.jpg` | https://commons.wikimedia.org/wiki/File:%CE%A3%CF%80%CE%B1%CE%BD%CE%B1%CE%BA%CF%8C%CF%81%CF%85%CE%B6%CE%BF_Spanakorizo_(Las_Siete_Orillas_project)_(2).jpg | El Mono Español | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 - `food/tahini-honey-bread.jpg` | https://commons.wikimedia.org/wiki/File:Bread_smeared_with_honey_usually_served_with_tea_01.jpg | Zahara5555 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)

@@ -17,6 +17,7 @@ export const T = {
     cta: { el: 'Ξεκινάμε', en: 'Get started' },
     signIn: { el: 'Έχω ήδη λογαριασμό', en: 'I already have an account' },
     welcomeBack: { el: 'Καλώς ήρθατε ξανά!', en: 'Welcome back!' },
+    explore: { el: 'Δες πρώτα ένα παράδειγμα', en: 'Show me an example first' },
   },
 
   // ---------- header ----------
@@ -158,7 +159,8 @@ export const T = {
     atStore: { el: 'στο {store}', en: 'at {store}' },
     weekPreview: { el: 'Μια ματιά στα μεσημεριανά', en: 'A peek at the lunches' },
     allSafe: { el: 'Κάθε πιάτο είναι ασφαλές για όλη την οικογένεια', en: 'Every dish is safe for the whole family' },
-    cta: { el: 'Συνέχεια', en: 'Continue' },
+    cta: { el: 'Δες το πλάνο μου', en: 'See my plan' },
+    ctaNote: { el: 'Δωρεάν προεπισκόπηση. Τη συνδρομή τη βλέπεις αργότερα, αν σου αρέσει.', en: 'Free preview. You’ll see the subscription later, if you like it.' },
   },
 
   // ---------- paywall ----------
@@ -187,6 +189,13 @@ export const T = {
     terms: { el: 'Όροι χρήσης', en: 'Terms' },
     privacy: { el: 'Απόρρητο', en: 'Privacy' },
     demoNote: { el: 'Demo: καμία πραγματική χρέωση', en: 'Demo: no real charge' },
+    notNow: { el: 'Όχι τώρα, θέλω να δω κι άλλο', en: 'Not now, let me look around' },
+    yourWeek: { el: 'Το πλάνο σας αυτή την εβδομάδα', en: 'Your plan this week' },
+    priceVsWeek: { el: 'Η συνδρομή ({price}/μήνα) είναι μικρό μέρος από τα {total} της εβδομάδας.', en: 'The subscription ({price}/month) is a small part of this week’s {total}.' },
+    card: { el: 'Σας αρέσει το πλάνο;', en: 'Like your plan?' },
+    cardSub: { el: 'Κρατήστε το: 7 μέρες δωρεάν, μετά {price}/μήνα.', en: 'Keep it: 7 days free, then {price}/month.' },
+    cardCta: { el: 'Ξεκίνα δωρεάν', en: 'Start free' },
+    preview: { el: 'Προεπισκόπηση', en: 'Preview' },
   },
 
   // ---------- subscription confirmation (mock) ----------
@@ -216,6 +225,7 @@ export const T = {
       el: 'Η δωρεάν δοκιμή ξεκίνησε. Θα σας θυμίσουμε πριν λήξει.',
       en: 'Your free trial has started. We’ll remind you before it ends.',
     },
-    cta: { el: 'Δες το σημερινό μενού', en: 'See today’s menu' },
+    cta: { el: 'Συνέχεια', en: 'Continue' },
+    toast: { el: 'Η δωρεάν δοκιμή ξεκίνησε', en: 'Your free trial has started' },
   },
 }

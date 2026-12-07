@@ -10,8 +10,6 @@ export const dinnerDefs: RecipeDef[] = [
     active: 15,
     tags: ['budget', 'family-classic'],
     foodTags: ['spinach', 'rice', 'visible-veg'],
-    kcal: 420,
-    protein: 14,
     ing: [
       ['spinach', 1000],
       ['rice', 250],
@@ -46,8 +44,6 @@ export const dinnerDefs: RecipeDef[] = [
     active: 20,
     tags: ['quick', 'budget'],
     foodTags: ['eggs', 'potatoes', 'visible-veg'],
-    kcal: 450,
-    protein: 21,
     ing: [
       ['eggs', 6],
       ['potatoes', 600],
@@ -79,8 +75,6 @@ export const dinnerDefs: RecipeDef[] = [
     difficulty: 'medium',
     tags: ['fasting', 'budget'],
     foodTags: ['legumes'],
-    kcal: 460,
-    protein: 15,
     ing: [
       ['chickpeas', 400, 'μουλιασμένα από το βράδυ', 'soaked overnight'],
       ['onions', 150],
@@ -116,8 +110,6 @@ export const dinnerDefs: RecipeDef[] = [
     difficulty: 'medium',
     tags: ['hidden-veg', 'budget'],
     foodTags: ['hidden-veg', 'cheese'],
-    kcal: 430,
-    protein: 17,
     ing: [
       ['zucchini', 800],
       ['feta', 150],
@@ -153,8 +145,7 @@ export const dinnerDefs: RecipeDef[] = [
     difficulty: 'medium',
     tags: ['hidden-veg', 'make-ahead', 'kid-favorite'],
     foodTags: ['spinach', 'hidden-veg', 'pie', 'cheese'],
-    kcal: 420,
-    protein: 15,
+    portions: 6,
     ing: [
       ['filo', 450],
       ['spinach', 500],
@@ -188,8 +179,6 @@ export const dinnerDefs: RecipeDef[] = [
     active: 25,
     tags: ['kid-favorite'],
     foodTags: ['pizza', 'cheese'],
-    kcal: 590,
-    protein: 24,
     ing: [
       ['flour', 400],
       ['yeast', 8, '1 φακελάκι', '1 sachet'],
@@ -221,8 +210,6 @@ export const dinnerDefs: RecipeDef[] = [
     minutes: 10,
     tags: ['quick', 'family-classic'],
     foodTags: ['visible-veg', 'cheese'],
-    kcal: 430,
-    protein: 12,
     ing: [
       ['tomatoes', 600],
       ['cucumber', 1],
@@ -254,8 +241,6 @@ export const dinnerDefs: RecipeDef[] = [
     active: 10,
     tags: ['quick', 'budget', 'kid-favorite', 'fasting', 'hidden-veg'],
     foodTags: ['orzo', 'soup', 'hidden-veg'],
-    kcal: 340,
-    protein: 9,
     ing: [
       ['passata', 600],
       ['orzo', 150],
@@ -287,8 +272,6 @@ export const dinnerDefs: RecipeDef[] = [
     minutes: 15,
     tags: ['quick', 'budget'],
     foodTags: ['bread', 'cheese', 'visible-veg'],
-    kcal: 420,
-    protein: 21,
     ing: [
       ['toast-bread', 8, 'φέτες', 'slices'],
       ['kasseri', 120],
@@ -316,8 +299,6 @@ export const dinnerDefs: RecipeDef[] = [
     minutes: 15,
     tags: ['quick', 'kid-favorite', 'budget'],
     foodTags: ['pasta', 'cheese'],
-    kcal: 560,
-    protein: 19,
     ing: [
       ['spaghetti', 500],
       ['butter', 60],
@@ -346,8 +327,6 @@ export const dinnerDefs: RecipeDef[] = [
     active: 20,
     tags: ['quick', 'kid-favorite'],
     foodTags: ['chicken', 'bread', 'visible-veg'],
-    kcal: 480,
-    protein: 35,
     ing: [
       ['chicken-breast', 500],
       ['tortillas', 8],
@@ -378,8 +357,6 @@ export const dinnerDefs: RecipeDef[] = [
     difficulty: 'medium',
     tags: ['fasting', 'make-ahead', 'hidden-veg'],
     foodTags: ['spinach', 'pie', 'hidden-veg'],
-    kcal: 410,
-    protein: 9,
     ing: [
       ['filo', 450],
       ['spinach', 500],
@@ -401,5 +378,59 @@ export const dinnerDefs: RecipeDef[] = [
       ['Χάραξε σε κομμάτια και ψήσε στους 180 °C για 45 λεπτά, μέχρι να ροδίσει.', 'Score into pieces and bake at 180 °C for 45 minutes, until golden.'],
     ],
     tip: ['Χάραξε την πίτα σε μικρά τετράγωνα μπουκιάς· τραγανή πίτα τρώγεται πιο εύκολα από μαγειρευτά χόρτα.', 'Score it into small bite-sized squares: crisp pie goes down easier than stewed greens.'],
+  },
+  // ---- V2 (more choices, reviewer team 1) ----
+  {
+    id: 'spaghetti-tomato',
+    el: 'Μακαρόνια με σάλτσα ντομάτας',
+    en: 'Spaghetti with tomato sauce',
+    slots: ['dinner', 'lunch'],
+    minutes: 25,
+    tags: ['kid-favorite', 'fasting', 'budget'],
+    foodTags: ['pasta'],
+    ing: [
+      ['spaghetti', 500],
+      ['passata', 500],
+      ['onions', 100],
+      ['garlic', 2, 'σκελίδες', 'cloves'],
+      ['olive-oil', 50],
+      ['sugar', 5, 'μια πρέζα', 'a pinch'],
+      ['oregano', 1],
+    ],
+    steps: [
+      ['Βάλε νερό να βράσει για τα μακαρόνια.', 'Put a pan of water on to boil for the pasta.'],
+      ['Σοτάρισε το κρεμμύδι και το σκόρδο ψιλοκομμένα στο λάδι για 4 λεπτά.', 'Sauté the chopped onion and garlic in the oil for 4 minutes.'],
+      ['Ρίξε την πασάτα, τη ζάχαρη, τη ρίγανη και αλάτι, και σιγόβρασε 12 λεπτά.', 'Add the passata, sugar, oregano and salt, and simmer for 12 minutes.'],
+      ['Βράσε τα μακαρόνια όσο γράφει η συσκευασία και στράγγιξέ τα.', 'Cook the spaghetti as the pack says and drain.'],
+      ['Ανακάτεψε τα μακαρόνια με τη σάλτσα και σέρβιρε.', 'Toss the spaghetti with the sauce and serve.'],
+    ],
+    tip: ['Πέρασε τη σάλτσα από το μπλέντερ: χωρίς κομματάκια κρεμμυδιού, ο Νίκος δεν αφήνει τίποτα στο πιάτο.', 'Blend the sauce smooth: with no bits of onion, Nikos clears the plate.'],
+  },
+  {
+    id: 'chicken-nuggets',
+    el: 'Κοτομπουκιές φούρνου με πατάτες',
+    en: 'Oven chicken nuggets with potatoes',
+    slots: ['dinner', 'lunch'],
+    minutes: 45,
+    active: 20,
+    tags: ['kid-favorite'],
+    foodTags: ['chicken', 'potatoes'],
+    ing: [
+      ['chicken-breast', 700],
+      ['breadcrumbs', 120],
+      ['eggs', 2],
+      ['flour', 60],
+      ['oregano', 2],
+      ['potatoes', 1000],
+      ['olive-oil', 60],
+    ],
+    steps: [
+      ['Προθέρμανε τον φούρνο στους 210 °C και κόψε τις πατάτες σε μπαστουνάκια.', 'Preheat the oven to 210 °C and cut the potatoes into sticks.'],
+      ['Ανακάτεψε τις πατάτες με το μισό λάδι και αλάτι και ψήσε τες 15 λεπτά.', 'Toss the potatoes with half the oil and some salt and roast them for 15 minutes.'],
+      ['Κόψε το κοτόπουλο σε μπουκιές και πέρασέ τες από αλεύρι, χτυπημένο αυγό και φρυγανιά με ρίγανη.', 'Cut the chicken into bites and coat them in flour, beaten egg and breadcrumbs mixed with oregano.'],
+      ['Βάλε τις κοτομπουκιές σε ταψί με λαδόχαρτο και ράντισέ τες με το υπόλοιπο λάδι.', 'Lay the nuggets on a lined tray and drizzle them with the rest of the oil.'],
+      ['Ψήσε τα δύο ταψιά μαζί 18–20 λεπτά, γυρίζοντας μία φορά, μέχρι να ροδίσουν.', 'Bake both trays together for 18–20 minutes, turning once, until golden.'],
+    ],
+    tip: ['Άσε τα παιδιά να κάνουν το πανάρισμα· ό,τι φτιάχνουν μόνα τους, το τρώνε.', 'Let the kids do the breading: what they make themselves, they eat.'],
   },
 ]

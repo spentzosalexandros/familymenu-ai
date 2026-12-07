@@ -1,0 +1,3 @@
+[
+  { "url": "/?tab=week&sheet=swap&mealId=tue-dinner", "out": "shots/final/v2/19-swap-team3-scenario.png", "wait": 500, "actions": [ { "scroll": { "selector": ".ios-scroll", "y": 420 } }, { "wait": 400 } ] }
+]

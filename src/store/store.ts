@@ -111,8 +111,11 @@ export type Actions = {
   setPalette: (palette: Settings['palette']) => void
   // onboarding
   setOnboardingStep: (step: OnboardingStep) => void
-  /** Finish onboarding: starts the trial and lands on Today. */
-  completeOnboarding: () => void
+  /**
+   * Finish onboarding and land on Today. `trial: false` (the real first run, V2) leaves the user in the free preview:
+   * the paywall comes later. Deep links, journeys and "sign in" keep the default (a returning user mid-trial).
+   */
+  completeOnboarding: (opts?: { trial?: boolean }) => void
   restartOnboarding: (step?: OnboardingStep) => void
   // prefs
   setBudget: (budget: number) => void
@@ -141,6 +144,8 @@ export type Actions = {
   startNextWeek: () => string[]
   // subscription
   startTrial: () => void
+  /** The paywall was offered once (automatically): don't interrupt again. */
+  markPaywallPrompted: () => void
   // demo
   resetDemo: () => void
   // navigation (prefer the helpers in src/app/nav.ts)
@@ -214,10 +219,13 @@ export const useAppStore = create<AppState>()(
         setPalette: (palette) => set((s) => ({ settings: { ...s.settings, palette } })),
 
         setOnboardingStep: (step) => set((s) => ({ onboarding: { ...s.onboarding, step } })),
-        completeOnboarding: () =>
+        completeOnboarding: (opts) =>
           set((s) => ({
             onboarding: { done: true, step: s.onboarding.step },
-            subscription: { status: 'trial', trialStart: s.subscription.trialStart ?? TRIAL_START },
+            subscription:
+              opts?.trial === false
+                ? { status: 'none', trialStart: null, prompted: false }
+                : { status: 'trial', trialStart: s.subscription.trialStart ?? TRIAL_START, prompted: true },
             ...freshNav(),
           })),
         restartOnboarding: (step = 'welcome') =>
@@ -337,7 +345,8 @@ export const useAppStore = create<AppState>()(
           return res.changedMealIds
         },
 
-        startTrial: () => set({ subscription: { status: 'trial', trialStart: TRIAL_START } }),
+        startTrial: () => set({ subscription: { status: 'trial', trialStart: TRIAL_START, prompted: true } }),
+        markPaywallPrompted: () => set((s) => ({ subscription: { ...s.subscription, prompted: true } })),
 
         resetDemo: () =>
           set((s) => {
@@ -345,7 +354,7 @@ export const useAppStore = create<AppState>()(
             return {
               ...fresh,
               onboarding: { done: s.onboarding.done, step: 'welcome' },
-              subscription: s.onboarding.done ? { status: 'trial', trialStart: TRIAL_START } : fresh.subscription,
+              subscription: s.onboarding.done ? { status: 'trial', trialStart: TRIAL_START, prompted: true } : fresh.subscription,
               ...freshNav(),
             }
           }),
@@ -452,6 +461,7 @@ export const SHEET_DEFAULTS: Record<SheetId, { detents: Detent[]; initial: Deten
   share: { detents: ['medium', 'large'], initial: 'medium' },
   feedback: { detents: ['large'], initial: 'large' },
   profile: { detents: ['large'], initial: 'large' },
+  why: { detents: ['medium', 'large'], initial: 'medium' },
   presenter: { detents: ['medium', 'large'], initial: 'large' },
   kit: { detents: ['medium', 'large'], initial: 'large' },
 }

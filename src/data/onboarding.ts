@@ -38,6 +38,7 @@ export const foodTagInfo: Record<FoodTag, FoodOption> = Object.fromEntries(
     food('soup', 'Σούπα', 'Soup', '🍲'),
     food('pie', 'Πίτα', 'Savoury pie', '🥧'),
     food('hidden-veg', 'Κρυμμένα λαχανικά', 'Hidden veggies', '🫣'),
+    food('baking', 'Σπιτικά γλυκά', 'Home baking', '🍪'),
   ].map((f) => [f.tag, f]),
 )
 

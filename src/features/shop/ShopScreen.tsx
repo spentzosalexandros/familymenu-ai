@@ -1,9 +1,9 @@
-import { CaretDownIcon, CaretRightIcon, CheckIcon, ExportIcon, HouseIcon, InfoIcon, RecycleIcon } from '@phosphor-icons/react'
+import { CaretDownIcon, CaretRightIcon, CheckIcon, ExportIcon, HouseIcon, InfoIcon, MagnifyingGlassIcon, RecycleIcon, TagIcon, XCircleIcon } from '@phosphor-icons/react'
 import { clsx } from 'clsx'
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { alert, openSheet, toast } from '../../app'
-import { PRICE_DISCLAIMER, aisles, ingredients, planSummary, storeById, stores } from '../../data'
+import { PRICE_DISCLAIMER, PRICE_INFO, aisles, ingredients, offerOf, planSummary, storeById, stores } from '../../data'
 import type { GroceryItem, StoreId } from '../../data/types'
 import { S, formatEUR, formatNumber, tNow, useLang, useT, useTp } from '../../i18n'
 import {
@@ -23,6 +23,13 @@ import { atStore, byAisle, sum } from './shared'
 import { T } from './strings'
 
 const CHECK_DELAY = 420
+
+/** Accent- and case-insensitive match ("φετα" finds "Φέτα ΠΟΠ"), Greek or English name. */
+const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+const matches = (it: GroceryItem, q: string) => {
+  const n = ingredients[it.ingredientId].name
+  return fold(n.el).includes(q) || fold(n.en).includes(q)
+}
 
 /** Shop tab: store cards, the list by aisle, check-off into "Στο καλάθι", swipe "Το έχω ήδη". */
 export function ShopScreen() {
@@ -48,13 +55,19 @@ export function ShopScreen() {
     return () => map.forEach((id) => window.clearTimeout(id))
   }, [])
 
-  const toBuy = items.filter((it) => !checked.includes(it.ingredientId) && !pantry.includes(it.ingredientId))
-  const inCart = items.filter((it) => checked.includes(it.ingredientId) && !pantry.includes(it.ingredientId))
+  // V2: search inside the list (reviewer team 3: "54 items need a lot of scrolling")
+  const [query, setQuery] = useState('')
+  const q = fold(query.trim())
+  const toBuyAll = items.filter((it) => !checked.includes(it.ingredientId) && !pantry.includes(it.ingredientId))
+  const inCartAll = items.filter((it) => checked.includes(it.ingredientId) && !pantry.includes(it.ingredientId))
+  const toBuy = q ? toBuyAll.filter((it) => matches(it, q)) : toBuyAll
+  const inCart = q ? inCartAll.filter((it) => matches(it, q)) : inCartAll
+  const offers = toBuyAll.filter((it) => offerOf(selected, it.ingredientId))
   const atHome = items.filter((it) => pantry.includes(it.ingredientId))
   const groups = byAisle(toBuy)
-  const remaining = sum(toBuy, selected)
-  const cartTotal = sum(inCart, selected)
-  const listed = toBuy.length + inCart.length
+  const remaining = sum(toBuyAll, selected)
+  const cartTotal = sum(inCartAll, selected)
+  const listed = toBuyAll.length + inCartAll.length
   const [cartOpen, setCartOpen] = useState(true)
 
   const tick = (id: string) => {
@@ -126,10 +139,13 @@ export function ShopScreen() {
             <button
               type="button"
               onClick={() => alert({ title: T.disclaimerTitle, message: T.disclaimerBody })}
-              className="relative flex items-center gap-1.5 text-footnote text-label-2 transition-opacity active:opacity-50 before:absolute before:-inset-3 before:content-['']"
+              className="relative flex items-start gap-1.5 text-left text-footnote text-label-2 transition-opacity active:opacity-50 before:absolute before:-inset-3 before:content-['']"
             >
-              <InfoIcon className="text-[15px]" />
-              {t(S.indicativePrices)}
+              <InfoIcon className="mt-px shrink-0 text-[15px]" />
+              <span>
+                {t(S.indicativePrices)}
+                <span className="block text-caption text-label-3">{t(T.updated, { when: t(PRICE_INFO.updated) })}</span>
+              </span>
             </button>
             <button
               type="button"
@@ -150,6 +166,12 @@ export function ShopScreen() {
                 <div className="text-footnote text-label-2">{t(T.toBuy)}</div>
                 <AnimatedNumber value={remaining} format="eur" className="text-title-1 font-bold text-label" />
                 <div className="mt-0.5 text-footnote text-label-2">{t(T.pricesAt, { at: atStore(selected, lang) })}</div>
+                {offers.length > 0 && (
+                  <div className="mt-1 flex items-center gap-1 text-footnote font-semibold text-accent-ink">
+                    <TagIcon weight="fill" />
+                    {tp(offers.length, T.offersCount, { at: atStore(selected, lang) })}
+                  </div>
+                )}
               </div>
               <Ring value={listed ? inCart.length / listed : 0} size={64} stroke={7} aria-label={t(T.progress, { done: inCart.length, all: listed })}>
                 <span className="text-footnote font-semibold text-label tnum">
@@ -163,10 +185,38 @@ export function ShopScreen() {
           </Card>
         </section>
 
+        {/* ---------- search (V2) ---------- */}
+        {listed > 0 && (
+          <section className="px-4">
+            <label className="flex h-10 items-center gap-2 rounded-[10px] bg-fill-3 px-2.5 text-label-2">
+              <MagnifyingGlassIcon className="shrink-0 text-[18px]" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={t(T.searchPlaceholder, { n: listed })}
+                aria-label={t(T.searchLabel)}
+                enterKeyHint="search"
+                className="min-w-0 flex-1 bg-transparent text-[16px] text-label outline-none placeholder:text-label-3 [&::-webkit-search-cancel-button]:hidden"
+              />
+              {query && (
+                <button type="button" onClick={() => setQuery('')} aria-label={t(T.searchClear)} className="relative flex text-[18px] text-label-3 active:opacity-50 before:absolute before:-inset-3">
+                  <XCircleIcon weight="fill" />
+                </button>
+              )}
+            </label>
+            {q && (
+              <p className="px-1 pt-1.5 text-footnote text-label-2" aria-live="polite">
+                {toBuy.length + inCart.length > 0 ? tp(toBuy.length + inCart.length, T.searchResults) : t(T.searchNone, { q: query.trim() })}
+              </p>
+            )}
+          </section>
+        )}
+
         {/* ---------- list by aisle ---------- */}
         {toBuy.length > 0 ? (
           <div className="space-y-5">
-            {inCart.length === 0 && <p className="px-5 text-footnote text-label-2">{t(T.swipeHint)}</p>}
+            {inCart.length === 0 && !q && <p className="px-5 text-footnote text-label-2">{t(T.swipeHint)}</p>}
             <AnimatePresence initial={false}>
               {groups.map((g) => (
                 <motion.section
@@ -204,6 +254,7 @@ export function ShopScreen() {
                               store={selected}
                               checked={pending.includes(it.ingredientId)}
                               onToggle={() => tick(it.ingredientId)}
+                              onHave={() => toPantry(it)}
                               last={i === g.items.length - 1}
                             />
                           </SwipeableRow>
@@ -216,7 +267,7 @@ export function ShopScreen() {
             </AnimatePresence>
           </div>
         ) : (
-          listed > 0 && (
+          listed > 0 && !q && (
             <EmptyState
               emoji="🎉"
               title={t(T.allDone)}
@@ -414,12 +465,15 @@ function ItemRow({
   store,
   checked,
   onToggle,
+  onHave,
   last,
 }: {
   item: GroceryItem
   store: StoreId
   checked: boolean
   onToggle: () => void
+  /** V2: a visible "Το έχω" button next to the price (the swipe still works). */
+  onHave?: () => void
   last: boolean
 }) {
   const t = useT()
@@ -427,13 +481,15 @@ function ItemRow({
   const lang = useLang()
   const ing = ingredients[item.ingredientId]
   const name = t(ing.name)
+  const offer = offerOf(store, item.ingredientId)
   return (
+    <div className="relative flex w-full items-stretch">
     <button
       type="button"
       onClick={onToggle}
       aria-pressed={checked}
       aria-label={t(checked ? T.uncheckLabel : T.checkLabel, { name })}
-      className="relative flex min-h-[60px] w-full items-center gap-3 py-2 pr-4 pl-3.5 text-left transition-colors duration-75 select-none active:bg-fill-3"
+      className={clsx('relative flex min-h-[60px] min-w-0 flex-1 items-center gap-3 py-2 pl-3.5 text-left transition-colors duration-75 select-none active:bg-fill-3', onHave ? 'pr-1' : 'pr-4')}
     >
       <CheckCircle checked={checked} />
       <span className="w-7 shrink-0 text-center text-[22px] leading-none" aria-hidden>
@@ -442,7 +498,7 @@ function ItemRow({
       <span className="min-w-0 flex-1">
         <span
           className={clsx(
-            'line-clamp-2 block text-body transition-colors duration-200',
+            'line-clamp-2 text-body transition-colors duration-200',
             checked ? 'text-label-3 line-through decoration-label-3' : 'text-label',
           )}
         >
@@ -451,12 +507,31 @@ function ItemRow({
         <span className="block text-footnote text-label-2">
           {item.packs > 1 ? t(T.packs, { n: item.packs, pack: t(ing.pack.label) }) : t(ing.pack.label)} · {tp(item.usedIn.length, T.forMeals)}
         </span>
+        {offer && !checked && (
+          <span className="mt-0.5 flex items-center gap-1.5 text-caption">
+            <span className="rounded-[4px] bg-accent px-1 font-bold text-on-accent tnum">−{Math.round(offer.pct * 100)}%</span>
+            <span className="text-label-2">{t(T.offer)}</span>
+            <span className="text-label-3 line-through tnum">{formatEUR(offer.was * item.packs, lang)}</span>
+          </span>
+        )}
       </span>
-      <span className={clsx('shrink-0 text-body tnum transition-colors duration-200', checked ? 'text-label-3' : 'text-label')}>
-        {formatEUR(item.price[store], lang)}
-      </span>
-      {!last && <span aria-hidden className="pointer-events-none absolute right-0 bottom-0 left-[92px] h-px scale-y-50 bg-separator" />}
+      <span className={clsx('shrink-0 text-body tnum transition-colors duration-200', checked ? 'text-label-3' : 'text-label')}>{formatEUR(item.price[store], lang)}</span>
     </button>
+    {onHave && (
+      <button
+        type="button"
+        onClick={onHave}
+        aria-label={t(T.haveItLabel, { name })}
+        className="relative flex w-[54px] shrink-0 flex-col items-center justify-center gap-0.5 text-label-2 transition-opacity duration-100 select-none active:opacity-50"
+      >
+        <span className="flex size-8 items-center justify-center rounded-full bg-fill-3 text-[16px] text-warning">
+          <HouseIcon weight="fill" />
+        </span>
+        <span className="text-caption-2 font-semibold">{t(T.haveItShort)}</span>
+      </button>
+    )}
+    {!last && <span aria-hidden className="pointer-events-none absolute right-0 bottom-0 left-[92px] h-px scale-y-50 bg-separator" />}
+    </div>
   )
 }
 

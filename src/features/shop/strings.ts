@@ -36,7 +36,23 @@ export const T = {
   restored: { el: 'Ξαναμπήκε στη λίστα: {name}', en: 'Back on the list: {name}' },
   hideCart: { el: 'Απόκρυψη', en: 'Hide' },
   showCart: { el: 'Εμφάνιση', en: 'Show' },
-  swipeHint: { el: 'Πάτησε τον κύκλο όταν το βάζεις στο καλάθι. Σύρε αριστερά για «Το έχω ήδη».', en: 'Tap the circle as it goes in the cart. Swipe left for “Have it”.' },
+  swipeHint: {
+    el: 'Πάτησε ένα προϊόν όταν μπαίνει στο καλάθι. Αν το έχεις ήδη σπίτι, πάτα «Το έχω» δεξιά (ή σύρε αριστερά).',
+    en: 'Tap an item as it goes in the cart. If it’s already at home, tap “Have it” on the right (or swipe left).',
+  },
+  haveItLabel: { el: 'Το έχω ήδη στο σπίτι: {name}', en: 'Already at home: {name}' },
+  // V2: search + offers + price freshness
+  searchPlaceholder: { el: 'Αναζήτηση σε {n} προϊόντα', en: 'Search {n} items' },
+  searchLabel: { el: 'Αναζήτηση στη λίστα', en: 'Search the list' },
+  searchClear: { el: 'Καθαρισμός αναζήτησης', en: 'Clear search' },
+  searchResults: { el: { one: '{n} αποτέλεσμα', other: '{n} αποτελέσματα' }, en: { one: '{n} result', other: '{n} results' } },
+  searchNone: { el: 'Δεν βρέθηκε «{q}» στη λίστα αυτής της εβδομάδας.', en: 'No “{q}” on this week’s list.' },
+  offersCount: {
+    el: { one: '{n} προσφορά αυτή την εβδομάδα', other: '{n} προσφορές αυτή την εβδομάδα' },
+    en: { one: '{n} offer this week', other: '{n} offers this week' },
+  },
+  updated: { el: 'Ενημέρωση: {when}', en: 'Updated {when}' },
+  offer: { el: 'Προσφορά', en: 'Offer' },
   allDone: { el: 'Όλα στο καλάθι!', en: 'Everything’s in the cart!' },
   allDoneMsg: { el: 'Καλή εβδομάδα με νόστιμο φαγητό.', en: 'Have a delicious week.' },
   startOver: { el: 'Νέο ψώνισμα', en: 'Start over' },
@@ -56,8 +72,8 @@ export const T = {
   disclaimerInfo: { el: 'Τι σημαίνει;', en: 'What does it mean?' },
   disclaimerTitle: { el: 'Ενδεικτικές τιμές', en: 'Indicative prices' },
   disclaimerBody: {
-    el: 'Οι τιμές είναι εκτίμηση για το demo, από δημόσιους τιμοκαταλόγους. Στο κατάστημα μπορεί να διαφέρουν λίγο.',
-    en: 'Prices are a demo estimate based on public price lists. In store they may differ slightly.',
+    el: 'Στην πλήρη εφαρμογή οι τιμές έρχονται από φυλλάδια προσφορών και e-shop των αλυσίδων και ενημερώνονται κάθε πρωί, μαζί με τις προσφορές της εβδομάδας. Σε αυτό το demo είναι εκτίμηση από δημόσιους τιμοκαταλόγους, οπότε στο κατάστημα μπορεί να διαφέρουν λίγο.',
+    en: 'In the full app prices come from the chains’ weekly leaflets and online shops and refresh every morning, with the week’s offers. In this demo they are an estimate from public price lists, so in store they may differ slightly.',
   },
 
   // ShareSheet

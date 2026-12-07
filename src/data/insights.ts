@@ -12,6 +12,7 @@ export const initialInsights: Insight[] = [
       en: 'Tomorrow is a public holiday and supermarkets will be closed. Shop today for Wednesday.',
     },
     when: { el: 'Σήμερα', en: 'Today' },
+    basis: { note: { el: 'Ημερολόγιο: η 28η Οκτωβρίου είναι εθνική αργία και τα σούπερ μάρκετ μένουν κλειστά.', en: 'Calendar: 28 October is a public holiday and supermarkets stay closed.' } },
   },
   {
     id: 'ins-nikos-lemon-chicken',
@@ -23,6 +24,7 @@ export const initialInsights: Insight[] = [
       en: 'Nikos finished all of the lemon chicken. It stays on our list of sure hits.',
     },
     when: { el: 'Χθες', en: 'Yesterday' },
+    basis: { mealId: 'mon-lunch', recipeId: 'lemon-chicken-potatoes', ratings: [{ memberId: 'nikos', rating: 'all' }, { memberId: 'eleni', rating: 'all' }], leftovers: 'none' },
   },
   {
     id: 'ins-eleni-crispy-potatoes',
@@ -34,6 +36,12 @@ export const initialInsights: Insight[] = [
       en: 'Eleni goes for the crispy corner potatoes first. We’ll remember that in the recipes.',
     },
     when: { el: 'Χθες', en: 'Yesterday' },
+    basis: {
+      mealId: 'mon-lunch',
+      recipeId: 'lemon-chicken-potatoes',
+      ratings: [{ memberId: 'nikos', rating: 'all' }, { memberId: 'eleni', rating: 'all' }],
+      note: { el: 'Στο προφίλ της Ελένης οι πατάτες είναι «Λατρεύει».', en: 'Eleni’s profile marks potatoes as “Loves”.' },
+    },
   },
   {
     id: 'ins-batch-thursday',
@@ -44,6 +52,7 @@ export const initialInsights: Insight[] = [
       en: 'Thursday’s meatballs are a double batch: Friday dinner needs no cooking and no shopping.',
     },
     when: { el: 'Αυτή την εβδομάδα', en: 'This week' },
+    basis: { note: { el: 'Το πλάνο: την Πέμπτη μαγειρεύεις διπλή ποσότητα και την Παρασκευή τρώτε το περίσσευμα.', en: 'The plan: on Thursday you cook a double batch and on Friday you eat the leftovers.' } },
   },
   {
     id: 'ins-nuts-safe',
@@ -55,5 +64,6 @@ export const initialInsights: Insight[] = [
       en: 'No dish this week contains nuts. We check every ingredient, even in the school snacks.',
     },
     when: { el: 'Αυτή την εβδομάδα', en: 'This week' },
+    basis: { note: { el: 'Ελέγχουμε τα αλλεργιογόνα κάθε υλικού σε κάθε γεύμα της εβδομάδας, και ξανά σε κάθε αλλαγή.', en: 'We check the allergens of every ingredient in every meal of the week, and again on every swap.' } },
   },
 ]

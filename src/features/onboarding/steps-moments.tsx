@@ -70,7 +70,11 @@ export function WelcomeStep() {
           <Button size="lg" full onClick={goNext}>
             {t(T.welcome.cta)}
           </Button>
-          <Button variant="plain" full className="mt-1" onClick={signIn}>
+          {/* V2: explore the example family without answering the questions (reviewer team 4) */}
+          <Button variant="plain" full className="mt-1" onClick={() => goTo('generating')}>
+            {t(T.welcome.explore)}
+          </Button>
+          <Button variant="plain" size="sm" full onClick={signIn}>
             {t(T.welcome.signIn)}
           </Button>
         </div>
@@ -245,7 +249,7 @@ export function ReadyStep() {
   ]
 
   return (
-    <StepPage cta={t(T.ready.cta)} onCta={goNext}>
+    <StepPage cta={t(T.ready.cta)} onCta={() => actions.completeOnboarding({ trial: false })} note={t(T.ready.ctaNote)}>
       <div className="flex flex-col items-center px-6 pt-1 pb-6 text-center">
         <motion.div
           className="flex size-16 items-center justify-center rounded-full bg-success text-[30px] text-white shadow-raised"

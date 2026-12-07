@@ -15,7 +15,7 @@ export { family, membersById, childIds, prefOf } from './family.ts'
 export { recipes, recipeIds } from './recipes/index.ts'
 export { ingredients, ingredientIds, aisles, allergenLabels } from './ingredients.ts'
 export { stores, storeIds, storeById, PRICE_DISCLAIMER, setStoreNameLang } from './stores.ts'
-export { prices, unitPrice } from './prices.ts'
+export { prices, unitPrice, offerOf, OFFERS, PRICE_INFO } from './prices.ts'
 // plan & content
 export { initialPlan, nextWeekBase } from './plan.ts'
 export { alternatives } from './alternatives.ts'
@@ -54,6 +54,9 @@ export {
   feedbackBefore,
   lastRatings,
   allMemberIds,
+  swapPackChanges,
+  explainMeal,
 } from './selectors.ts'
 // the scripted "AI"
+export type { PackChange, MealExplanation } from './selectors.ts'
 export { applyFeedback, recapStats, nextWeekPlan, predictRating } from './learning.ts'

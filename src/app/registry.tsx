@@ -89,11 +89,13 @@ export const SHEETS: Record<SheetId, RouteComponent> = {
   profile: lazyNamed(profile, 'ProfileScreen'),
   presenter: Object.assign((props: AnyProps) => <PresenterSheet {...props} />, { preload: () => Promise.resolve() }),
   kit: Object.assign(() => <KitGallery />, { preload: () => Promise.resolve() }),
+  why: lazyNamed(recipe, 'WhySheet'),
 }
 
 export const MODALS: Record<ModalId, RouteComponent> = {
   cook: lazyNamed(recipe, 'CookMode'),
   recap: lazyNamed(familyF, 'RecapScreen'),
+  paywall: lazyNamed(onboarding, 'PaywallModal'),
 }
 
 /** Warm up every route after first paint so pushes / sheets never wait on a chunk. */

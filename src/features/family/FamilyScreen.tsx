@@ -1,9 +1,9 @@
-import { CaretRightIcon, ShieldCheckIcon, SparkleIcon } from '@phosphor-icons/react'
+import { CaretRightIcon, InfoIcon, ShieldCheckIcon, SparkleIcon } from '@phosphor-icons/react'
 import { AnimatePresence, motion } from 'motion/react'
 import { allergenLabels, family, foodTagInfo, recipes, slots } from '../../data'
 import type { Insight, Member } from '../../data/types'
 import { push, openModal, openSheet } from '../../app'
-import { useLang, useT } from '../../i18n'
+import { S, useLang, useT } from '../../i18n'
 import { useChildTaste, useInsights, useMeal, usePendingFeedback, useToday, useWeek, useWeekIndex } from '../../store'
 import { AnimatedNumber, Avatar, Badge, Button, Card, FoodImage, Ring, Screen, SectionHeader, spring } from '../../ui'
 import { useAcceptance, hasRatings, useWeekFeedback } from './shared'
@@ -245,6 +245,15 @@ function TimelineItem({ insight, last }: { insight: Insight; last: boolean }) {
           )}
         </div>
         <p className="mt-0.5 text-subhead text-label">{t(insight.text)}</p>
+        {/* V2: every insight says what it rests on (reviewer teams 3 and 4) */}
+        <button
+          type="button"
+          onClick={() => openSheet('why', { insightId: insight.id })}
+          className="relative mt-1 inline-flex items-center gap-1 text-footnote font-semibold text-primary active:opacity-50 before:absolute before:-inset-2"
+        >
+          <InfoIcon weight="bold" />
+          {t(S.why)}
+        </button>
       </div>
     </motion.li>
   )

@@ -1,6 +1,6 @@
 import { ArrowCounterClockwiseIcon, BellIcon, CameraIcon, CheckIcon, CrownSimpleIcon, InfoIcon, LeafIcon } from '@phosphor-icons/react'
 import { clsx } from 'clsx'
-import { alert, toast } from '../../app'
+import { alert, openModal, toast } from '../../app'
 import { PALETTE_INFO } from '../../app/Presenter'
 import { family, stores as dataStores } from '../../data'
 import type { StoreId } from '../../data/types'
@@ -61,19 +61,28 @@ export function ProfileScreen() {
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-headline text-label">{t(PS.planName)}</span>
-                  <span className="rounded-full bg-primary-tint px-2 py-0.5 text-caption font-semibold text-primary">{t(PS.trial)}</span>
+                  <span className="rounded-full bg-primary-tint px-2 py-0.5 text-caption font-semibold text-primary">{t(trial.active ? PS.trial : PS.preview)}</span>
                 </div>
-                <p className="mt-0.5 text-subhead text-label">{tp(trial.daysLeft, PS.daysLeft)}</p>
-                <p className="text-footnote text-label-2">{t(PS.thenPrice, { price: formatEUR(trial.price, lang) })}</p>
-                <ProgressBar className="mt-3" value={(7 - trial.daysLeft) / 7} height={5} aria-label={t(PS.trial)} />
+                {trial.active ? (
+                  <>
+                    <p className="mt-0.5 text-subhead text-label">{tp(trial.daysLeft, PS.daysLeft)}</p>
+                    <p className="text-footnote text-label-2">{t(PS.thenPrice, { price: formatEUR(trial.price, lang) })}</p>
+                    <ProgressBar className="mt-3" value={(7 - trial.daysLeft) / 7} height={5} aria-label={t(PS.trial)} />
+                  </>
+                ) : (
+                  <>
+                    <p className="mt-0.5 text-subhead text-label">{t(PS.previewBody)}</p>
+                    <p className="text-footnote text-label-2">{t(PS.thenPrice, { price: formatEUR(trial.price, lang) })}</p>
+                  </>
+                )}
               </div>
             </div>
             <button
               type="button"
-              onClick={() => alert({ title: PS.manageAlertTitle, message: PS.manageAlertBody })}
+              onClick={() => (trial.active ? alert({ title: PS.manageAlertTitle, message: PS.manageAlertBody }) : openModal('paywall'))}
               className="hairline-t flex h-11 w-full items-center px-4 text-left text-body text-primary transition-colors active:bg-fill-3"
             >
-              {t(PS.manage)}
+              {t(trial.active ? PS.manage : PS.startTrial)}
             </button>
           </Card>
         </section>

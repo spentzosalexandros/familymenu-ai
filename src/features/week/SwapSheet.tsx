@@ -7,15 +7,18 @@ import {
   alternativesFor,
   dayName,
   getRecipe,
+  ingredients,
   isFastingDay,
   isFastingFriendly,
   mealCostDelta,
   servingCost,
   slots,
   swapCostDelta,
+  swapPackChanges,
 } from '../../data'
+import type { PackChange } from '../../data'
 import type { Alternative, L10n, PlannedMeal, StoreId } from '../../data/types'
-import { S, formatEUR, formatMinutes, useLang, useT } from '../../i18n'
+import { S, formatEUR, formatMinutes, tNow, useLang, useT } from '../../i18n'
 import { useMeal, usePlan, useSelectedStore } from '../../store'
 import { Badge, Button, Card, Chip, EmptyState, FoodImage, SafeBadge, Screen, haptic, spring } from '../../ui'
 import { useKidLoves } from './meal-info'
@@ -30,7 +33,8 @@ const FILTERS: { id: Filter; label: L10n; emoji: string }[] = [
   { id: 'kids', label: T.filterKids, emoji: '⭐' },
 ]
 
-type Option = Alternative & { delta: number }
+/** V2: `changes` = what the swap does to the shopping list, in packs (reviewer team 3: "why +4,37 €?"). */
+type Option = Alternative & { delta: number; changes: PackChange[] }
 
 export function SwapSheet({ mealId }: { mealId: string }) {
   const t = useT()
@@ -41,6 +45,8 @@ export function SwapSheet({ mealId }: { mealId: string }) {
   const kidLoves = useKidLoves()
   const { close } = useScreen()
   const [filters, setFilters] = useState<Filter[]>([])
+  // V2: "Όλες οι επιλογές": every safe recipe for this meal, not just the top suggestions (reviewer team 1)
+  const [showAll, setShowAll] = useState(false)
   const [chosen, setChosen] = useState<{ recipeId: string; frozen: Option[] } | null>(null)
   const closeTimer = useRef<number | undefined>(undefined)
   useEffect(() => () => window.clearTimeout(closeTimer.current), [])
@@ -48,7 +54,7 @@ export function SwapSheet({ mealId }: { mealId: string }) {
   const options = useMemo<Option[]>(() => {
     if (!meal) return []
     const cur = getRecipe(meal.recipeId)
-    const pool = alternativesFor(plan, meal.id, filters.length ? 99 : undefined)
+    const pool = alternativesFor(plan, meal.id, filters.length || showAll ? 99 : undefined)
     let list = pool.filter((a) => {
       const r = getRecipe(a.recipeId)
       if (!r || !cur) return false
@@ -60,9 +66,10 @@ export function SwapSheet({ mealId }: { mealId: string }) {
     })
     if (filters.includes('cheap') && cur) list = [...list].sort((a, b) => mealCostDelta(cur.id, a.recipeId, store) - mealCostDelta(cur.id, b.recipeId, store))
     else if (filters.includes('quick')) list = [...list].sort((a, b) => (getRecipe(a.recipeId)?.minutes ?? 0) - (getRecipe(b.recipeId)?.minutes ?? 0))
-    list = list.slice(0, filters.length ? 4 : 3)
-    return list.map((a) => ({ ...a, delta: swapCostDelta(plan, meal.id, a.recipeId, store) }))
-  }, [meal, plan, store, filters, kidLoves])
+    list = list.slice(0, showAll ? 99 : filters.length ? 4 : 3)
+    return list.map((a) => ({ ...a, delta: swapCostDelta(plan, meal.id, a.recipeId, store), changes: swapPackChanges(plan, meal.id, a.recipeId, store) }))
+  }, [meal, plan, store, filters, kidLoves, showAll])
+  const total = useMemo(() => (meal ? alternativesFor(plan, meal.id, 99).length : 0), [meal, plan])
 
   if (!meal) {
     return (
@@ -85,7 +92,7 @@ export function SwapSheet({ mealId }: { mealId: string }) {
     const undo = swapMealInPlan(meal.id, opt.recipeId)
     toast(t(T.swappedToast, { name: recipe ? t(recipe.name) : '' }), {
       icon: '🔄',
-      description: deltaText(opt.delta, lang, t),
+      description: [deltaText(opt.delta, lang, t), changesText(opt.changes, lang)].filter(Boolean).join(' · '),
       action: { label: S.undo, onClick: undo },
     })
     closeTimer.current = window.setTimeout(() => close(), 750)
@@ -139,6 +146,11 @@ export function SwapSheet({ mealId }: { mealId: string }) {
             </motion.div>
           ))}
         </AnimatePresence>
+        {!showAll && !chosen && total > shown.length && (
+          <Button variant="tinted" size="md" full onClick={() => setShowAll(true)}>
+            {t(T.showAll, { n: total })}
+          </Button>
+        )}
         {shown.length === 0 && (
           <EmptyState
             emoji="🔍"
@@ -152,14 +164,26 @@ export function SwapSheet({ mealId }: { mealId: string }) {
           />
         )}
       </div>
-      <p className="px-1 text-caption text-label-3">{t(S.indicativePrices)}</p>
+      <p className="px-1 text-caption text-label-3">{t(T.costHow)} {t(S.indicativePrices)}</p>
     </div>
     </Screen>
   )
 }
 
+/** "+1 Βούτυρο, +1 Κεφαλογραβιέρα, −1 Αυγά": the pack changes behind the week's € delta (biggest first). */
+function changesText(changes: PackChange[], lang: 'el' | 'en', max = 3) {
+  const parts = changes.slice(0, max).map((c) => {
+    const n = c.after - c.before
+    return `${n > 0 ? '+' : '−'}${Math.abs(n)} ${ingredients[c.ingredientId]?.name[lang] ?? c.ingredientId}`
+  })
+  if (changes.length > max) parts.push(tNow(T.moreChanges, { n: changes.length - max }))
+  return parts.join(', ')
+}
+
 function deltaText(delta: number, lang: 'el' | 'en', t: ReturnType<typeof useT>) {
-  if (Math.abs(delta) < 0.75) return t(T.sameCost)
+  if (Math.abs(delta) < 0.005) return t(T.sameCost)
+  // V2: with the pack changes on show, a small delta is shown as it is ("Σχεδόν ίδιο κόστος (+0,49 €)")
+  if (Math.abs(delta) < 0.75) return t(T.nearSameCost, { v: formatEUR(delta, lang, { sign: true }) })
   return t(T.deltaWeek, { v: formatEUR(delta, lang, { sign: true }) })
 }
 
@@ -267,13 +291,45 @@ function OptionCard({
             {formatMinutes(r.minutes, lang)}
           </Badge>
           <Badge tone={same ? 'neutral' : cheaper ? 'success' : 'warning'}>
-            {same ? t(T.sameCost) : t(T.deltaWeek, { v: formatEUR(opt.delta, lang, { sign: true }) })}
+            {deltaText(opt.delta, lang, t)}
           </Badge>
           {lovedBy.length > 0 && <Badge tone="warning" emoji="⭐">{t(lovedBy.length > 1 ? T.lovedByBoth : LOVED_BY[lovedBy[0]])}</Badge>}
           {isFastingFriendly(r.id) && isFastingDay(meal.day) && <Badge tone="success" emoji="🌿">{t(T.fasting)}</Badge>}
           <SafeBadge recipeId={r.id} />
         </div>
+        <CostWhy opt={opt} />
       </div>
     </motion.button>
+  )
+}
+
+/**
+ * V2: why the week's cost moves. A cheaper serving can still raise the week, because the list is bought in whole packs
+ * (e.g. a second pack of butter). Lists the pack changes with their € (reviewer team 3, their "one thing to change").
+ */
+function CostWhy({ opt }: { opt: Option }) {
+  const t = useT()
+  const lang = useLang()
+  if (!opt.changes.length) return null
+  const top = opt.changes.slice(0, 3)
+  return (
+    <div className="mt-2 rounded-[10px] bg-fill-4 px-2.5 py-2 text-footnote text-label-2">
+      <div className="font-semibold text-label">{t(T.costWhyTitle)}</div>
+      <ul className="mt-0.5 space-y-0.5">
+        {top.map((c) => {
+          const ing = ingredients[c.ingredientId]
+          const n = c.after - c.before
+          return (
+            <li key={c.ingredientId} className="flex items-baseline justify-between gap-2">
+              <span className="min-w-0">
+                {ing?.emoji} {t(n > 0 ? (c.before === 0 ? T.packNew : T.packMore) : c.after === 0 ? T.packGone : T.packLess, { n: Math.abs(n), name: ing ? t(ing.name) : c.ingredientId, pack: ing ? t(ing.pack.label) : '' })}
+              </span>
+              <span className="shrink-0 tnum">{formatEUR(c.delta, lang, { sign: true })}</span>
+            </li>
+          )
+        })}
+      </ul>
+      {opt.changes.length > top.length && <div className="mt-0.5 text-label-3">{t(T.moreChanges, { n: opt.changes.length - top.length })}</div>}
+    </div>
   )
 }

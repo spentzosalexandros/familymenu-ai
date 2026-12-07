@@ -1,4 +1,4 @@
-import { ArrowsClockwiseIcon, CheckCircleIcon, CircleIcon, ClockIcon, CookingPotIcon, SparkleIcon } from '@phosphor-icons/react'
+import { ArrowsClockwiseIcon, CaretRightIcon, CheckCircleIcon, CircleIcon, ClockIcon, CookingPotIcon, SparkleIcon } from '@phosphor-icons/react'
 import { motion, useMotionValue, useMotionValueEvent, useTransform } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
@@ -121,7 +121,7 @@ export function RecipeScreen({ id, mealId }: { id: string; mealId?: string }) {
               <Stat icon={<span>€</span>} value={formatEUR(servingCost(recipeId, store), lang)} label={t(T.perServing)} />
             </div>
             <div className="flex flex-wrap gap-1.5">
-              <SafeBadge recipeId={recipeId} size="md" />
+              <SafeBadge recipeId={recipeId} size="md" onPress={() => openSheet('why', { recipeId, mealId })} />
               <MealBadges meal={meal} recipeId={recipeId} max={3} />
             </div>
           </header>
@@ -135,6 +135,15 @@ export function RecipeScreen({ id, mealId }: { id: string; mealId?: string }) {
               </div>
               <p className="mt-1.5 text-body text-label">{meal?.reason && meal.recipeId === recipeId ? t(meal.reason) : t(T.whyGeneric)}</p>
               {leftover && <p className="mt-2 text-footnote text-label-2">♻️ {t(T.leftoverNote)}</p>}
+              {/* V2: open the criteria behind the suggestion (reviewer team 3) */}
+              <button
+                type="button"
+                onClick={() => openSheet('why', { recipeId, mealId })}
+                className="mt-2 -mb-1 flex h-9 items-center gap-0.5 text-subhead font-semibold text-accent-ink active:opacity-50"
+              >
+                {t(T.whyMore)}
+                <CaretRightIcon weight="bold" className="text-[13px]" />
+              </button>
             </Card>
           </div>
 
@@ -258,10 +267,38 @@ export function RecipeScreen({ id, mealId }: { id: string; mealId?: string }) {
             </div>
           )}
 
-          <p className="px-5 text-footnote text-label-3">{t(T.nutrition, { kcal: r.nutrition.kcal, p: r.nutrition.protein })}</p>
+          {/* V2: nutrition per serving, computed from the ingredients (reviewer teams 2 and 4) */}
+          <section className="px-4" aria-label={t(T.nutritionTitle)}>
+            <div className="flex items-baseline justify-between px-1 pb-2.5">
+              <h2 className="text-title-3 font-bold text-label">{t(T.nutritionTitle)}</h2>
+              <span className="text-footnote text-label-2">{t(T.perPortion)}</span>
+            </div>
+            <div className="grid grid-cols-4 gap-2">
+              <Nutrient label={t(T.energy)} value={String(r.nutrition.kcal)} unit="kcal" highlight />
+              <Nutrient label={t(T.protein)} value={String(r.nutrition.protein)} unit="g" />
+              <Nutrient label={t(T.carbs)} value={String(r.nutrition.carbs)} unit="g" />
+              <Nutrient label={t(T.fat)} value={String(r.nutrition.fat)} unit="g" />
+            </div>
+            <p className="px-1 pt-2 text-footnote text-label-3">
+              {r.portions ? `${t(T.portionsNote, { n: r.portions })} ` : ''}
+              {t(T.nutritionNote)}
+            </p>
+          </section>
         </div>
       </div>
     </Screen>
+  )
+}
+
+function Nutrient({ label, value, unit, highlight }: { label: string; value: string; unit: string; highlight?: boolean }) {
+  return (
+    <div className={`rounded-[14px] px-2 py-2.5 text-center shadow-card ${highlight ? 'bg-primary-tint' : 'bg-bg-grouped-2'}`}>
+      <div className={`text-headline tnum ${highlight ? 'text-primary' : 'text-label'}`}>
+        {value}
+        <span className="ml-0.5 text-caption font-semibold">{unit}</span>
+      </div>
+      <div className="truncate text-caption-2 text-label-2">{label}</div>
+    </div>
   )
 }
 

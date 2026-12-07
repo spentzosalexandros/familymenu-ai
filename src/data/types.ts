@@ -117,7 +117,10 @@ export type Recipe = {
   steps: L10n[]
   /** Practical tip for getting kids to eat it. */
   kidTip?: L10n
-  nutrition: { kcal: number; protein: number }
+  /** Per serving, computed from the ingredients (src/data/ingredients.ts NUTRITION). Carbs and fat added in V2. */
+  nutrition: { kcal: number; protein: number; carbs: number; fat: number }
+  /** Portions the recipe really makes when more than `servings` (trays, bakes); `nutrition` is per portion. */
+  portions?: number
   /** Union of ingredient allergens. Must never intersect a member's allergies in any planned meal or alternative. */
   allergens: AllergenId[]
 }
@@ -165,6 +168,18 @@ export type Insight = {
   icon: string // emoji
   text: L10n
   when: L10n // 'Χθες' / 'Yesterday'
+  /** V2: what this insight is based on (shown under "Γιατί;"): the rated meal and/or a short note. */
+  basis?: InsightBasis
+}
+
+export type InsightBasis = {
+  /** The planned meal whose feedback produced it, e.g. 'mon-lunch'. */
+  mealId?: string
+  recipeId?: string
+  ratings?: { memberId: MemberId; rating: Rating }[]
+  leftovers?: FeedbackEntry['leftovers']
+  /** Other data it rests on (calendar, the plan, the allergen check). */
+  note?: L10n
 }
 
 /** What the "AI" does after a piece of feedback. Produced by applyFeedback(). */

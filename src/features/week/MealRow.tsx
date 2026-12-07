@@ -1,7 +1,6 @@
 import {
   ArrowsClockwiseIcon,
   BookOpenTextIcon,
-  CaretRightIcon,
   ForkKnifeIcon,
   HouseIcon,
   LockSimpleIcon,
@@ -118,13 +117,7 @@ export const MealRow = memo(function MealRow({ meal, store, glow, last }: MealRo
         ]}
         contentClassName="bg-bg-grouped-2"
       >
-        <button
-          type="button"
-          data-meal={meal.id}
-          data-week-meal={meal.id}
-          onClick={() => openRecipe(meal.recipeId, meal.id)}
-          className="relative flex w-full items-center gap-3 py-2.5 pl-3 pr-2 text-left transition-colors duration-100 select-none active:bg-fill-4"
-        >
+        <div className="relative flex w-full items-stretch">
           {/* glow after a swap / feedback / new plan */}
           <motion.span
             aria-hidden
@@ -133,6 +126,13 @@ export const MealRow = memo(function MealRow({ meal, store, glow, last }: MealRo
             animate={{ opacity: glow ? 1 : 0 }}
             transition={{ duration: glow ? 0.25 : 1.2, ease: 'easeOut' }}
           />
+          <button
+            type="button"
+            data-meal={meal.id}
+            data-week-meal={meal.id}
+            onClick={() => openRecipe(meal.recipeId, meal.id)}
+            className="relative flex min-w-0 flex-1 items-center gap-3 py-2.5 pl-3 pr-1 text-left transition-colors duration-100 select-none active:bg-fill-4"
+          >
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.span
               key={meal.recipeId + (meal.eatingOut ? '-out' : '')}
@@ -168,9 +168,21 @@ export const MealRow = memo(function MealRow({ meal, store, glow, last }: MealRo
               </span>
             </motion.span>
           </AnimatePresence>
-          <CaretRightIcon className="relative shrink-0 text-[15px] text-label-4" weight="bold" />
+          </button>
+          {/* V2: a visible "Αλλαγή" button; swipe and long-press still work (reviewer team 4) */}
+          <button
+            type="button"
+            onClick={openSwap}
+            aria-label={`${t(T.swap)}: ${t(recipe.name)}`}
+            className="relative flex w-[58px] shrink-0 flex-col items-center justify-center gap-0.5 text-primary transition-opacity duration-100 select-none active:opacity-50"
+          >
+            <span className="flex size-8 items-center justify-center rounded-full bg-primary-tint text-[16px]">
+              <ArrowsClockwiseIcon weight="bold" />
+            </span>
+            <span className="text-caption-2 font-semibold">{t(T.swap)}</span>
+          </button>
           {!last && <span aria-hidden className="absolute bottom-0 left-[84px] right-0 h-px origin-bottom scale-y-50 bg-separator" />}
-        </button>
+        </div>
       </SwipeableRow>
     </ContextMenu>
   )

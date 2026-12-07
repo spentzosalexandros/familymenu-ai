@@ -11,7 +11,6 @@ import { ONBOARDING_STEPS } from '../../store'
 import type { OnboardingStep } from '../../store'
 import { IconButton, spring } from '../../ui'
 import { HEADER_H, QUESTION_STEPS, goBack, goNext, stepIndex } from './layout'
-import { PaywallStep } from './Paywall'
 import { AllergiesStep, FamilyTasteStep, KidsTasteStep, MembersStep } from './steps-family'
 import { GeneratingStep, ReadyStep, WelcomeStep } from './steps-moments'
 import { BudgetStep, LocationStep, MealsStep } from './steps-plan'
@@ -28,13 +27,12 @@ const STEPS: Record<OnboardingStep, ComponentType> = {
   location: LocationStep,
   generating: GeneratingStep,
   ready: ReadyStep,
-  paywall: PaywallStep,
 }
 
 /** Steps where "Παράλειψη" makes sense (the prefilled answers are kept). */
 const SKIPPABLE: OnboardingStep[] = ['kids-taste', 'family-taste']
 /** Steps with a back button but no progress bar. */
-const BACK_ONLY: OnboardingStep[] = ['ready', 'paywall']
+const BACK_ONLY: OnboardingStep[] = ['ready']
 
 const variants = {
   enter: (dir: number) => ({ x: dir > 0 ? '100%' : '-28%', opacity: dir > 0 ? 1 : 0.7, zIndex: dir > 0 ? 2 : 1 }),

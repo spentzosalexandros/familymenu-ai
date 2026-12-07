@@ -108,6 +108,89 @@ export const ingredients: Record<IngredientId, Ingredient> = Object.fromEntries(
 
 export const ingredientIds: IngredientId[] = DEFS.map((d) => d[0])
 
+/**
+ * Indicative nutrition, as bought: per 100 g / 100 ml, or per piece for `pcs` ingredients
+ * (a clove, an egg, a slice, a bunch, the juice of a lemon). [kcal, protein g, carbs g, fat g].
+ * Rounded values from standard food-composition tables (USDA / Greek labels). Recipes add these up per serving (V2).
+ */
+export const NUTRITION: Record<IngredientId, [kcal: number, protein: number, carbs: number, fat: number]> = {
+  // produce (per 100 g, or per piece)
+  potatoes: [77, 2, 17, 0.1],
+  tomatoes: [18, 0.9, 3.9, 0.2],
+  onions: [40, 1.1, 9.3, 0.1],
+  garlic: [5, 0.2, 1, 0], // 1 clove
+  zucchini: [17, 1.2, 3.1, 0.3],
+  carrots: [41, 0.9, 9.6, 0.2],
+  peppers: [20, 0.9, 4.6, 0.2],
+  spinach: [23, 2.9, 3.6, 0.4],
+  leeks: [40, 1, 9, 0.2], // trimmed weight ≈ 65 %
+  lettuce: [45, 3.6, 9, 0.9], // 1 head
+  cucumber: [45, 2, 11, 0.3], // 1 piece ≈ 300 g
+  lemons: [10, 0.2, 3, 0.1], // juice of 1 lemon
+  apples: [88, 0.4, 23, 0.3], // 1 apple ≈ 170 g
+  bananas: [107, 1.3, 27, 0.4], // 1 banana ≈ 120 g
+  oranges: [80, 1.6, 20, 0.2], // 1 orange ≈ 170 g
+  mandarins: [48, 0.7, 12, 0.3], // 1 mandarin ≈ 90 g
+  grapes: [69, 0.7, 18, 0.2],
+  parsley: [18, 1.5, 3, 0.4], // 1 bunch
+  dill: [22, 1.7, 3.5, 0.6],
+  mint: [13, 1, 2.5, 0.2],
+  'spring-onions': [5, 0.3, 1.1, 0], // 1 onion
+  celery: [64, 2.8, 12, 0.7], // 1 bunch
+  // meat & fish (as bought: legs include the bone)
+  'chicken-legs': [160, 13.5, 0, 11.3],
+  'chicken-breast': [120, 23, 0, 2.6],
+  'minced-meat': [250, 17, 0, 20],
+  'pork-shoulder': [230, 17, 0, 18],
+  // fridge
+  eggs: [72, 6.3, 0.4, 4.8], // 1 egg
+  milk: [64, 3.3, 4.8, 3.5],
+  yogurt: [97, 9, 3.6, 5],
+  feta: [264, 14, 4, 21],
+  kasseri: [360, 25, 1, 28],
+  'grated-cheese': [400, 28, 1, 31],
+  mozzarella: [300, 22, 2, 22],
+  butter: [717, 0.9, 0.1, 81],
+  turkey: [105, 18, 3, 2],
+  // bakery
+  bread: [260, 8.5, 50, 2.5],
+  'toast-bread': [75, 2.5, 14, 1], // 1 slice
+  koulouri: [330, 10, 57, 6.5], // 1 ring
+  breadsticks: [420, 12, 68, 11],
+  rusks: [400, 13, 72, 6],
+  'pita-bread': [240, 6.5, 44, 4], // 1 pita
+  tortillas: [190, 5, 32, 4.5], // 1 wrap
+  // pantry (dry weight)
+  'olive-oil': [810, 0, 0, 91.5],
+  'sunflower-oil': [810, 0, 0, 91.5],
+  flour: [364, 10, 76, 1],
+  'baking-powder': [53, 0, 28, 0],
+  yeast: [325, 40, 41, 7.6],
+  sugar: [400, 0, 100, 0],
+  honey: [304, 0.3, 82, 0],
+  tahini: [595, 17, 21, 54],
+  oats: [389, 13.5, 66, 6.9],
+  spaghetti: [357, 12.5, 72, 1.5],
+  'pasta-no2': [357, 12.5, 72, 1.5],
+  orzo: [357, 12.5, 72, 1.5],
+  hilopites: [380, 14, 71, 4.5],
+  rice: [360, 6.6, 80, 0.6],
+  lentils: [350, 25, 60, 1],
+  chickpeas: [364, 19, 61, 6],
+  'giant-beans': [330, 21, 60, 1.5],
+  'white-beans': [333, 23, 60, 0.8],
+  passata: [30, 1.4, 5, 0.2],
+  'canned-tomatoes': [24, 1.2, 4, 0.2],
+  oregano: [265, 9, 69, 4.3],
+  cinnamon: [247, 4, 81, 1.2],
+  olives: [200, 1.5, 5, 20],
+  vinegar: [18, 0, 0.6, 0],
+  breadcrumbs: [395, 13, 72, 5.3],
+  // frozen
+  'cod-fillet': [82, 18, 0, 0.7],
+  filo: [300, 8, 60, 3],
+}
+
 /** Shopping-list aisles, in walking order through a Greek supermarket. */
 export const aisles: Record<Aisle, AisleInfo> = {
   produce: { id: 'produce', label: { el: 'Φρούτα & λαχανικά', en: 'Fruit & veg' }, emoji: '🥬', order: 1 },
